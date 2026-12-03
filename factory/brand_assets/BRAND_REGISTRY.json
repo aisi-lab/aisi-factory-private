@@ -1,0 +1,26 @@
+{
+  "brand": "AISI LAB FACTORY",
+  "status": "APPROVED_BY_OWNER",
+  "version": "v1",
+  "approved_by": "owner",
+  "source_file": "AISI_LAB_FACTORY_logo_v1.png",
+  "original_sha256": "01cb25cb1f5d6eae4dde2034f5a030ec70c7782ce7679c22f8081e7953d02163",
+  "original_path": "factory/brand_assets/original/AISI_LAB_FACTORY_logo_v1.png",
+  "derivatives": {
+    "light": "factory/control_center/static/brand/logo-light.png",
+    "dark": "factory/control_center/static/brand/logo-dark.png",
+    "symbol": "factory/control_center/static/brand/symbol-crop.png",
+    "icons": [
+      "icon-16.png", "icon-32.png", "icon-64.png", "icon-180.png",
+      "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.ico"
+    ]
+  },
+  "rules": [
+    "Original file is stored unchanged and must not be edited.",
+    "Derivatives preserve symbol geometry, proportions and the official green palette.",
+    "User-facing name is AISI LAB FACTORY.",
+    "Technical directories, Python packages, API routes, SQLite tables and identifiers keep their existing names.",
+    "No generated replacement logo is permitted."
+  ],
+  "recorded_at": "2026-11-18"
+}

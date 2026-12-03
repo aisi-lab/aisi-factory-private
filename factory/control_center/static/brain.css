@@ -1,0 +1,39 @@
+
+body{margin:0;background:#050B17}
+a{color:#2FE3EE}a:hover{color:#8AF4F9}
+button{font-family:inherit;cursor:pointer}
+@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+.live{animation:pulse 1.4s ease-in-out infinite}
+
+
+body{margin:0;background:#060E1C}
+a{color:#2FE3EE}a:hover{color:#8AF4F9}
+button{font-family:inherit}
+@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.live{animation:pulse 1.4s ease-in-out infinite}
+.spin{animation:spin 1s linear infinite}
+
+/* Approved tokens; interactive states are derived from Kit.dc.html. */
+:root{--accent:#2FE3EE;--success:#3BEA8C;--work:#FFA838;--danger:#FF5C6B;--council:#8F66FF;--ink:#E6EEF7;--muted:#8FA6C0;}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #2FE3EE;outline-offset:3px}button:disabled{cursor:not-allowed}dialog{background:#0D1C35;color:#E6EEF7;border:1px solid #2B4670;border-radius:12px;padding:20px;font-family:Inter,system-ui;max-width:560px}dialog::backdrop{background:#060E1Caa}
+
+.btn{font:inherit;font-size:13px;border-radius:8px;padding:8px 12px;border:1px solid #2B4670;background:transparent;color:#E6EEF7;cursor:pointer}
+.btn-primary{background:#2FE3EE;color:#03222A;border:0;font-weight:600}
+.btn-success{background:#3BEA8C;color:#05251A;border:0}
+.btn-danger{border-color:#FF5C6B;color:#FF8A95}
+.btn-primary:hover,button.is-primary:hover{background:#8AF4F9!important;box-shadow:0 0 22px #2FE3EE66}
+.btn-primary:active,button.is-primary:active{background:#1FB8C2!important}
+.btn-success:hover,button.is-success:hover{background:#6FF2AB!important}
+.btn-success:active,button.is-success:active{background:#27B86B!important}
+button.is-council:hover{background:#A887FF!important}button.is-council:active{background:#6F4BDB!important}
+.btn-secondary:hover{background:#10223F;border-color:#4D6E9C}
+button:disabled{background:#1A3050!important;color:#5D7593!important;box-shadow:none!important}
+.project-more{position:absolute;right:5px;top:6px;width:28px;height:28px;border:0;border-radius:6px;background:#132B52;color:#E6EEF7;font:inherit}
+.project-menu{width:242px;background:#0D1C35;border:1px solid #2B4670;border-radius:12px;padding:6px;box-shadow:0 16px 40px #0008;display:flex;flex-direction:column;font:13px Inter,system-ui}
+.project-menu button{border:0;text-align:left;padding:9px 10px;border-radius:6px}
+.project-menu button:hover{background:#10223F}
+
+#live-feed pre {background:#0A1730;border:1px solid #1B3358;border-radius:12px;padding:14px;overflow:auto;font:12px/1.6 JetBrains Mono,monospace;}
+#live-feed article {overflow-wrap:anywhere;}
+@media(max-width:900px){#factory-root nav {max-width:180px!important;}#factory-root aside{flex-basis:260px!important;} }

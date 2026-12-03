@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AISI LAB FACTORY — Control Center</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="brand-mark" src="/brand/icon-64.png" alt="" width="38" height="38">
+      <div>
+        <h1>AISI LAB FACTORY</h1>
+        <p>Control Center · локальный контур</p>
+      </div>
+    </div>
+    <button id="theme-toggle" class="action" title="Светлая/тёмная тема">☾</button>
+    <button id="logout-btn" class="action" hidden>Выйти</button>
+    <span id="mode-badge" class="pill mode-badge" hidden>DEMO</span>
+    <button id="new-task-btn" class="action" hidden>+ Новая задача</button>
+    <div id="health" class="pill">проверка…</div>
+  </header>
+  <div id="demo-banner" class="demo-banner" hidden>ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ — копия Test Runtime M4. Рабочая база фабрики не изменена.</div>
+  <nav id="nav">
+    <button data-section="home" class="active">Главная</button>
+    <button data-section="chat">Чат</button>
+    <button data-section="tasks">Задачи</button>
+    <button data-section="projects">Проекты</button>
+    <button data-section="staff">Сотрудники</button>
+    <button data-section="graph">Граф задач</button>
+    <button data-section="m7">Карта кода и память</button>
+    <button data-section="m8">Визуализация процессов</button>
+    <button data-section="models">Модели</button>
+    <button data-section="finance">Финансы</button>
+    <button data-section="decisions">Решения</button>
+    <button data-section="server">Сервер</button>
+  </nav>
+  <main>
+    <section id="home" class="active"><h2>Состояние фабрики</h2><button class="new-task-trigger action prominent">+ Новая задача</button><div id="home-body" class="cards"></div></section>
+    <section id="chat"><h2>Чат AISI LAB FACTORY</h2>
+      <div class="m8-layout">
+        <aside class="m8-side"><h3>Диалоги</h3><div id="chat-conversations"></div></aside>
+        <div class="m8-main">
+          <div id="chat-messages" class="chat-messages"></div>
+          <form id="chat-form" class="task-form">
+            <textarea id="chat-input" placeholder="Сообщение ИИ-директору или агенту…"></textarea>
+            <button type="submit" class="action">Отправить</button>
+            <span id="chat-hint" class="hint"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section id="tasks"><h2>Управление задачами — только DEMO Runtime</h2><button class="new-task-trigger action prominent">+ Новая задача</button><div id="tasks-body"></div></section>
+    <section id="projects"><h2>Проекты</h2><button class="new-task-trigger action prominent">+ Новая задача</button><div id="projects-body"></div></section>
+    <section id="staff"><h2>Сотрудники</h2><div id="staff-body"></div></section>
+    <section id="graph"><h2>Граф задач</h2><button class="new-task-trigger action prominent">+ Новая задача</button><div id="graph-body"></div></section>
+    <section id="m7"><h2>Карта кода и память проекта</h2>
+      <div id="m7-modes" class="subnav">
+        <button data-mode="map" class="active">Карта исходного кода</button>
+        <button data-mode="history">История проекта</button>
+        <button data-mode="impact">Анализ влияния</button>
+        <button data-mode="context">Smart Context</button>
+      </div>
+      <div id="m7-body"></div>
+    </section>
+    <section id="m8"><h2>Визуализация процессов — живой граф, почта, история</h2>
+      <div class="m8-toolbar">
+        <span id="m8-live" class="pill">LIVE</span>
+        <span id="m8-conn" class="pill">подключение…</span>
+        <button id="m8-zoom-out" class="action">−</button>
+        <button id="m8-zoom-in" class="action">+</button>
+        <button id="m8-refresh" class="action">Обновить</button>
+        <button id="m8-replay" class="action">Воспроизвести историю</button>
+      </div>
+      <div class="m8-layout">
+        <div class="m8-main">
+          <div id="m8-graph" class="m8-graph"></div>
+          <div id="m8-cards" class="m8-mobile-cards"></div>
+          <div id="m8-detail" class="m8-detail"></div>
+        </div>
+        <aside class="m8-side">
+          <h3>Внутренняя почта</h3>
+          <div id="m8-mail"></div>
+          <h3>История событий</h3>
+          <div class="m8-filters">
+            <input id="m8-filter-agent" placeholder="агент">
+            <input id="m8-filter-task" placeholder="задача">
+            <button id="m8-filter-apply" class="action">Применить</button>
+          </div>
+          <div id="m8-events"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="models"><h2>Модели и резервные цепочки</h2><div id="models-body"></div></section>
+    <section id="finance"><h2>Финансы</h2><div id="finance-body" class="cards"></div></section>
+    <section id="decisions"><h2>Решения владельца</h2><div id="decisions-body"></div></section>
+    <section id="server"><h2>Сервер и ядро</h2><div id="server-body" class="cards"></div></section>
+  </main>
+  <footer>AISI LAB FACTORY · данные только из локального SQLite Runtime · внешние вызовы моделей отключены</footer>
+  <div id="login-screen" class="login-screen" hidden>
+    <div class="login-card">
+      <img src="/brand/logo-light.png" alt="AISI LAB FACTORY" class="login-logo">
+      <h1>AISI LAB FACTORY</h1>
+      <p>Защищённый вход владельца · локальный контур</p>
+      <form id="login-form">
+        <label for="login-password">Пароль владельца</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <div id="login-error" class="tag bad" hidden></div>
+        <button type="submit" class="action prominent">Войти</button>
+      </form>
+    </div>
+  </div>
+  <div id="task-modal" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <div class="modal-head"><h2>Новая задача — DEMO Runtime</h2><button id="task-modal-close" class="action">✕ Закрыть</button></div>
+      <div id="task-modal-body"></div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

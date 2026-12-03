@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "install_root": "/srv/aisi-selfhosted",
+  "state_dir": "/srv/aisi-selfhosted/state",
+  "runtime_image": "/srv/aisi-selfhosted/state/runtime.ext4",
+  "runtime_quota_bytes": 4294967296,
+  "runtime_reserve_bytes": 67108864,
+  "app_dir": "/srv/aisi-selfhosted/current",
+  "release_dir": "/srv/aisi-selfhosted/releases",
+  "runtime_dir": "/var/lib/aisi-selfhosted",
+  "service_user": "aisi-selfhosted",
+  "host": "127.0.0.1",
+  "port": 8787,
+  "spending_cap_usd": "1.00",
+  "repository": "",
+  "release_public_key": "",
+  "github_token_file": "/etc/aisi-selfhosted/github-token",
+  "openrouter_key_file": "/var/lib/aisi-selfhosted/private/openrouter",
+  "code_execution": false
+}

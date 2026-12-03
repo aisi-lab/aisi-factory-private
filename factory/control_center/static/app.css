@@ -1,0 +1,69 @@
+
+body{margin:0;background:#060E1C}
+a{color:#2FE3EE}a:hover{color:#8AF4F9}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+.live{animation:pulse 1.4s ease-in-out infinite}
+
+
+body{margin:0;background:#060E1C}
+a{color:#2FE3EE}a:hover{color:#8AF4F9}
+button{font-family:inherit}
+@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.live{animation:pulse 1.4s ease-in-out infinite}
+.spin{animation:spin 1s linear infinite}
+
+/* Approved tokens; interactive states are derived from Kit.dc.html. */
+:root{--accent:#2FE3EE;--success:#3BEA8C;--work:#FFA838;--danger:#FF5C6B;--council:#8F66FF;--ink:#E6EEF7;--muted:#8FA6C0;}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #2FE3EE;outline-offset:3px}button:disabled{cursor:not-allowed}dialog{background:#0D1C35;color:#E6EEF7;border:1px solid #2B4670;border-radius:12px;padding:20px;font-family:Inter,system-ui;max-width:560px}dialog::backdrop{background:#060E1Caa}
+
+.btn{font:inherit;font-size:13px;border-radius:8px;padding:8px 12px;border:1px solid #2B4670;background:transparent;color:#E6EEF7;cursor:pointer}
+.btn-primary{background:#2FE3EE;color:#03222A;border:0;font-weight:600}
+.btn-success{background:#3BEA8C;color:#05251A;border:0}
+.btn-danger{border-color:#FF5C6B;color:#FF8A95}
+.btn-primary:hover,button.is-primary:hover{background:#8AF4F9!important;box-shadow:0 0 22px #2FE3EE66}
+.btn-primary:active,button.is-primary:active{background:#1FB8C2!important}
+.btn-success:hover,button.is-success:hover{background:#6FF2AB!important}
+.btn-success:active,button.is-success:active{background:#27B86B!important}
+button.is-council:hover{background:#A887FF!important}button.is-council:active{background:#6F4BDB!important}
+.btn-secondary:hover{background:#10223F;border-color:#4D6E9C}
+button:disabled{background:#1A3050!important;color:#5D7593!important;box-shadow:none!important}
+.project-more{position:absolute;right:5px;top:6px;width:28px;height:28px;border:0;border-radius:6px;background:#132B52;color:#E6EEF7;font:inherit}
+.project-menu{width:242px;background:#0D1C35;border:1px solid #2B4670;border-radius:12px;padding:6px;box-shadow:0 16px 40px #0008;display:flex;flex-direction:column;font:13px Inter,system-ui}
+.project-menu button{border:0;text-align:left;padding:9px 10px;border-radius:6px}
+.project-menu button:hover{background:#10223F}
+
+#live-feed pre {background:#0A1730;border:1px solid #1B3358;border-radius:12px;padding:14px;overflow:auto;font:12px/1.6 JetBrains Mono,monospace;}
+#live-feed article {overflow-wrap:anywhere;}
+@media(max-width:900px){#factory-root nav {max-width:180px!important;}#factory-root aside{flex-basis:260px!important;} }
+
+/* E5: stable chat layout, safe Markdown and a single-line panel toolbar. */
+#live-feed > * {flex:0 0 auto;min-width:0;}
+#live-feed .agent-message {align-items:flex-start;}
+#live-feed .chat-message {min-width:0;}
+#live-feed .chat-message > * {flex-shrink:0;}
+#live-feed .message-meta {position:static;display:block;margin:0 0 4px;line-height:1.6;overflow-wrap:anywhere;}
+.chat-heading,.chat-composer {flex-shrink:0;}
+.markdown-body {min-width:0;line-height:1.6;overflow-wrap:anywhere;}
+.markdown-body p {margin:0 0 .7em;white-space:pre-line;}
+.markdown-body > :last-child,.markdown-body li > p:last-child {margin-bottom:0;}
+.markdown-body ul,.markdown-body ol {margin:.3em 0 .8em;padding-left:1.6em;}
+.markdown-body li {padding-left:.15em;margin:.2em 0;}
+.markdown-body li > p {margin-bottom:.2em;}
+.markdown-body strong {font-weight:700;color:#E6EEF7;}
+.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6 {font-size:1.1em;line-height:1.4;margin:1em 0 .5em;}
+.markdown-body > :first-child {margin-top:0;}
+.markdown-body code {font-family:JetBrains Mono,monospace;font-size:.9em;background:#0A1730;padding:2px 4px;border-radius:4px;white-space:pre-wrap;}
+.markdown-body pre code {background:transparent;padding:0;white-space:pre;}
+.markdown-body hr {border:0;border-top:1px solid #1B3358;margin:1em 0;}
+#factory-root .panel-toolbar {flex-direction:column;align-items:stretch!important;flex-wrap:nowrap!important;flex-shrink:0;min-width:0;position:sticky;top:0;z-index:2;background:#081224;}
+.panel-tabs {display:flex;flex:0 0 auto;min-width:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;}
+.panel-tabs button {padding:0 3px!important;flex:0 0 auto;white-space:nowrap;}
+.panel-expand {align-self:flex-end;flex:0 0 auto;white-space:nowrap;}
+#factory-root aside.panel-fullscreen {position:fixed!important;inset:0;z-index:20;width:100%;height:100dvh;max-width:none!important;box-sizing:border-box;background:#060E1C!important;border:0!important;}
+.panel-fullscreen #live-panel {flex:1 0 auto;}
+.panel-fullscreen svg[aria-label="Граф знаний проекта"] {height:calc(100dvh - 220px)!important;min-height:320px;}
+.send-error {color:#FF5C6B;font-size:12px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;}
+.send-retry {color:#FF5C6B;background:transparent;border:0;padding:0;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;}

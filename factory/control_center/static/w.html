@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050B17">
+<title>AISI Lab Factory</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/w.css">
+</head>
+<body>
+
+<div id="login" hidden>
+  <form id="login-form" autocomplete="on">
+    <div class="logo"><i></i><div><b>AISI LAB FACTORY</b><small>вход</small></div></div>
+    <input id="login-user" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Логин (владелец может оставить пустым)">
+    <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Пароль" required>
+    <button class="send" type="submit" style="margin:0">Войти</button>
+    <div class="err" id="login-err" hidden></div>
+  </form>
+</div>
+
+<div id="users" class="usersdlg" hidden>
+  <div class="usersbox">
+    <div class="crow" style="justify-content:space-between"><b>Учётки и расходы</b><button class="iconbtn" id="users-close">Закрыть</button></div>
+    <div id="users-list"></div>
+    <form id="users-form" class="newform">
+      <b style="font-size:13px" id="users-form-title">Новый сотрудник (работает на ключе OpenRouter владельца)</b>
+      <input id="users-login" placeholder="Логин: латиница, цифры, . _ -" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <input id="users-name" placeholder="Имя для экрана" autocomplete="off">
+      <input id="users-pass" type="password" placeholder="Пароль (не короче 10 символов)" autocomplete="new-password" required>
+      <button class="send" type="submit" style="margin:0" id="users-submit">Создать</button>
+      <div class="err" id="users-err" hidden></div>
+    </form>
+  </div>
+</div>
+
+<div id="orkey" class="usersdlg" hidden>
+  <div class="usersbox">
+    <div class="crow" style="justify-content:space-between"><b>Ключ OpenRouter</b><button class="iconbtn" id="orkey-close">Закрыть</button></div>
+    <div id="orkey-status" class="keystat">Проверяю…</div>
+    <form id="orkey-form" class="newform">
+      <b style="font-size:13px" id="orkey-title">Сменить ключ</b>
+      <input id="orkey-input" type="password" placeholder="Новый ключ sk-or-v1-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <small class="keynote">Перед сохранением ключ проверяется в OpenRouter. Ключ не показывается и не пишется в журналы, видны только последние 4 знака.</small>
+      <div class="crow"><button class="send" type="submit" style="margin:0" id="orkey-save">Проверить и сохранить</button>
+      <button class="iconbtn" type="button" id="orkey-keep">Использовать сохранённый</button></div>
+      <div class="err" id="orkey-err" hidden></div>
+    </form>
+    <div class="keynote" id="orkey-nochange" hidden>Смена ключа с экрана на этом сервере не настроена (сервер запущен без --openrouter-key-file).</div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <button class="iconbtn mobtabs" id="nav-toggle" aria-label="Проекты">☰</button>
+    <div class="logo"><i></i><div class="hide-m"><b>AISI LAB FACTORY</b><small>рабочее пространство</small></div></div>
+    <div class="grow"></div>
+    <div class="pill" id="server-pill"><span class="dot"></span><span id="server-text">Подключение…</span></div>
+    <button class="iconbtn mobtabs" id="panel-toggle">Процесс</button>
+    <div class="me hide-m"><span id="me-initials"></span><span id="me-name" style="all:unset"></span></div>
+    <button class="iconbtn hide-m" id="users-open" hidden>Учётки</button>
+    <button class="iconbtn hide-m" id="orkey-open" hidden>Ключ</button>
+    <button class="iconbtn hide-m" id="logout">Выйти</button>
+  </header>
+
+  <div class="body">
+    <nav id="nav">
+      <button class="newbtn" id="new-project">+ Новый проект</button>
+      <form id="new-form" class="newform" hidden>
+        <input id="new-name" maxlength="80" placeholder="Название проекта" autocomplete="off">
+        <div class="crow"><button class="send" type="submit" style="margin:0">Создать</button>
+        <button class="iconbtn" type="button" id="new-cancel">Отмена</button></div>
+        <div class="hint" id="new-err"></div>
+      </form>
+      <div class="navh">ДИАЛОГИ С ДИРЕКТОРОМ</div>
+      <div id="convs"></div>
+    </nav>
+
+    <main>
+      <div class="chathead">
+        <div><h2 id="chat-title">—</h2><small id="chat-sub"></small></div>
+      </div>
+      <div id="feed"></div>
+      <div class="composer">
+        <div class="cbox">
+          <div id="pending" class="pending"></div>
+          <textarea id="input" placeholder="Сообщение директору. Enter — отправить, Shift+Enter — новая строка. Файлы — скрепкой, перетаскиванием или вставкой"></textarea>
+          <div class="crow">
+            <button class="iconbtn" id="attach" title="Прикрепить файлы, картинки, видео">📎</button>
+            <input type="file" id="file" multiple hidden>
+            <div class="seg" role="tablist" aria-label="Кому">
+              <button class="on" data-to="director">Директору</button>
+              <button data-to="council" title="Три модели ответят независимо, судья вынесет решение">Совету моделей</button>
+            </div>
+            <label class="dirpick" title="Модель директора этого проекта. Начни печатать, чтобы найти">Директор:
+              <input id="dir-model" list="dir-models" placeholder="выбрать модель" autocomplete="off" spellcheck="false">
+            </label>
+            <datalist id="dir-models"></datalist>
+            <span class="hint" id="send-hint"></span>
+            <button class="send" id="send">Отправить</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside id="aside">
+      <div class="tabs" id="tabs">
+        <button data-tab="process" class="on">Процесс</button>
+        <button data-tab="team">Команда</button>
+        <button data-tab="judges">Судьи</button>
+        <button data-tab="graph">Граф</button>
+        <button data-tab="protocol">Протокол</button>
+        <button data-tab="memory">Память</button>
+        <button data-tab="spend">Расходы</button>
+        <button class="wbtn iconbtn" id="widen" title="Развернуть на весь экран">⤢</button>
+      </div>
+      <div id="panel"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="lightbox" hidden><img alt=""></div>
+<script src="/w.js"></script>
+</body>
+</html>

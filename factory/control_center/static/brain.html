@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AISI Lab Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="brain.css"></head><body><div id="factory-root"></div><template id="factory-template">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #E6EEF7; background: radial-gradient(ellipse at 40% 40%, #0B1A3A 0%, #050B17 70%); min-height: 960px; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px solid #16294A">
+<a href="Main.dc.html" style="font-size: 13px; text-decoration: none">← К чату</a>
+<div style="font-size: 18px; font-weight: 700">Мозг</div>
+<div style="display: flex; border: 1px solid #2B4670; border-radius: 8px; overflow: hidden">
+<sc-for list="{{ views }}" as="v" hint-placeholder-count="3"><button onClick="{{ v.pick }}" style="{{ v.style }}">{{ v.label }}</button></sc-for>
+</div>
+<div style="flex-grow: 1"></div>
+<sc-if value="{{ showScope }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; border: 1px solid #2B4670; border-radius: 8px; overflow: hidden">
+<button onClick="{{ scopeProject }}" style="{{ projBtn }}">Проект «Штатив»</button>
+<button onClick="{{ scopeFactory }}" style="{{ facBtn }}">Вся фабрика</button>
+</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #3BEA8C"><span class="live" style="width: 8px; height: 8px; border-radius: 4px; background: #3BEA8C"></span>обновляется сам после каждого шага · последнее 18:04</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<div style="flex: 999 1 640px; min-width: 0; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px">
+
+<sc-if value="{{ vGraph }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px">
+<span style="border: 1px solid #2FE3EE; color: #8AF4F9; background: rgba(47,227,238,0.1); padding: 5px 10px; border-radius: 14px">всё</span>
+<span style="border: 1px solid #2B4670; padding: 5px 10px; border-radius: 14px">требования</span>
+<span style="border: 1px solid #2B4670; padding: 5px 10px; border-radius: 14px">решения</span>
+<span style="border: 1px solid #2B4670; padding: 5px 10px; border-radius: 14px">файлы</span>
+<span style="border: 1px solid #2B4670; padding: 5px 10px; border-radius: 14px">источники</span>
+<span style="border: 1px solid #2B4670; padding: 5px 10px; border-radius: 14px">агенты сейчас</span>
+<div style="flex-grow: 1"></div>
+<span style="border: 1px solid #2B4670; padding: 5px 12px; border-radius: 8px; color: #8FA6C0">🔍 найти узел…</span>
+</div>
+<sc-if value="{{ isProject }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 1000 700" role="img" aria-label="Мозг: граф знаний" style="width: 100%; height: auto; display: block">
+<defs>
+<radialGradient id="core" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#E8FEFF"></stop><stop offset="25%" stop-color="#2FE3EE"></stop><stop offset="70%" stop-color="#1B4FD8" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#0B1236" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2FE3EE" stop-opacity="0.25"></stop><stop offset="100%" stop-color="#2FE3EE" stop-opacity="0"></stop></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<circle cx="507.8" cy="173.4" r="1.2" fill="#5B8CFF" opacity="0.41"></circle>
+<circle cx="942.2" cy="181.7" r="1.2" fill="#5B8CFF" opacity="0.42"></circle>
+<circle cx="202.6" cy="313.3" r="0.9" fill="#5B8CFF" opacity="0.19"></circle>
+<circle cx="442.1" cy="50.8" r="0.6" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="212.7" cy="211.9" r="0.6" fill="#5B8CFF" opacity="0.42"></circle>
+<circle cx="154.4" cy="501.3" r="1.2" fill="#5B8CFF" opacity="0.26"></circle>
+<circle cx="253.1" cy="96.1" r="0.9" fill="#5B8CFF" opacity="0.22"></circle>
+<circle cx="952.5" cy="278.8" r="0.9" fill="#5B8CFF" opacity="0.20"></circle>
+<circle cx="667.8" cy="156.6" r="1.2" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="515.6" cy="237.4" r="0.6" fill="#5B8CFF" opacity="0.26"></circle>
+<circle cx="92.2" cy="256.2" r="0.9" fill="#5B8CFF" opacity="0.32"></circle>
+<circle cx="440.5" cy="12.7" r="0.9" fill="#5B8CFF" opacity="0.31"></circle>
+<circle cx="295.5" cy="672.5" r="0.6" fill="#5B8CFF" opacity="0.45"></circle>
+<circle cx="788.4" cy="680.2" r="0.6" fill="#5B8CFF" opacity="0.18"></circle>
+<circle cx="271.9" cy="634.1" r="0.6" fill="#5B8CFF" opacity="0.23"></circle>
+<circle cx="129.6" cy="295.6" r="1.2" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="258.6" cy="104.6" r="1.2" fill="#5B8CFF" opacity="0.32"></circle>
+<circle cx="700.4" cy="62.6" r="0.6" fill="#5B8CFF" opacity="0.39"></circle>
+<circle cx="183.3" cy="626.7" r="0.9" fill="#5B8CFF" opacity="0.43"></circle>
+<circle cx="634.4" cy="561.1" r="0.6" fill="#5B8CFF" opacity="0.33"></circle>
+<circle cx="222.4" cy="185.1" r="0.6" fill="#5B8CFF" opacity="0.29"></circle>
+<circle cx="339.2" cy="387.1" r="0.9" fill="#5B8CFF" opacity="0.34"></circle>
+<circle cx="43.2" cy="496.7" r="0.6" fill="#5B8CFF" opacity="0.44"></circle>
+<circle cx="261.9" cy="126.8" r="0.9" fill="#5B8CFF" opacity="0.34"></circle>
+<circle cx="531.1" cy="144.1" r="0.9" fill="#5B8CFF" opacity="0.30"></circle>
+<circle cx="177.9" cy="242.9" r="0.6" fill="#5B8CFF" opacity="0.45"></circle>
+<circle cx="36.9" cy="12.9" r="1.2" fill="#5B8CFF" opacity="0.32"></circle>
+<circle cx="189.5" cy="332.3" r="0.9" fill="#5B8CFF" opacity="0.18"></circle>
+<circle cx="818.9" cy="302.5" r="0.9" fill="#5B8CFF" opacity="0.31"></circle>
+<circle cx="888.7" cy="679.2" r="0.9" fill="#5B8CFF" opacity="0.36"></circle>
+<circle cx="982.4" cy="239.9" r="1.2" fill="#5B8CFF" opacity="0.37"></circle>
+<circle cx="139.7" cy="692.6" r="0.6" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="14.3" cy="437.8" r="0.9" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="55.4" cy="465.7" r="0.9" fill="#5B8CFF" opacity="0.41"></circle>
+<circle cx="670.5" cy="197.4" r="0.6" fill="#5B8CFF" opacity="0.36"></circle>
+<circle cx="45.2" cy="129.7" r="0.9" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="263.2" cy="673.3" r="1.2" fill="#5B8CFF" opacity="0.25"></circle>
+<circle cx="34.4" cy="617.7" r="0.6" fill="#5B8CFF" opacity="0.26"></circle>
+<circle cx="1.1" cy="267.1" r="0.9" fill="#5B8CFF" opacity="0.23"></circle>
+<circle cx="656.0" cy="173.7" r="0.6" fill="#5B8CFF" opacity="0.18"></circle>
+<circle cx="817.0" cy="100.7" r="1.2" fill="#5B8CFF" opacity="0.16"></circle>
+<circle cx="22.5" cy="213.0" r="0.6" fill="#5B8CFF" opacity="0.18"></circle>
+<circle cx="957.6" cy="597.3" r="0.6" fill="#5B8CFF" opacity="0.35"></circle>
+<circle cx="716.0" cy="615.4" r="0.9" fill="#5B8CFF" opacity="0.38"></circle>
+<circle cx="720.7" cy="345.9" r="0.9" fill="#5B8CFF" opacity="0.37"></circle>
+<circle cx="643.2" cy="30.7" r="1.2" fill="#5B8CFF" opacity="0.42"></circle>
+<circle cx="627.3" cy="513.7" r="1.2" fill="#5B8CFF" opacity="0.19"></circle>
+<circle cx="523.8" cy="353.1" r="0.6" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="584.1" cy="625.0" r="1.2" fill="#5B8CFF" opacity="0.44"></circle>
+<circle cx="642.9" cy="59.6" r="0.6" fill="#5B8CFF" opacity="0.19"></circle>
+<circle cx="360.7" cy="73.4" r="0.9" fill="#5B8CFF" opacity="0.32"></circle>
+<circle cx="627.8" cy="438.4" r="1.2" fill="#5B8CFF" opacity="0.22"></circle>
+<circle cx="263.8" cy="319.9" r="0.6" fill="#5B8CFF" opacity="0.37"></circle>
+<circle cx="503.0" cy="374.6" r="1.2" fill="#5B8CFF" opacity="0.31"></circle>
+<circle cx="745.7" cy="331.7" r="0.6" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="234.8" cy="529.5" r="0.6" fill="#5B8CFF" opacity="0.37"></circle>
+<circle cx="975.7" cy="345.8" r="0.9" fill="#5B8CFF" opacity="0.17"></circle>
+<circle cx="910.5" cy="201.1" r="0.6" fill="#5B8CFF" opacity="0.34"></circle>
+<circle cx="642.8" cy="54.2" r="0.6" fill="#5B8CFF" opacity="0.25"></circle>
+<circle cx="651.5" cy="485.0" r="1.2" fill="#5B8CFF" opacity="0.32"></circle>
+<circle cx="12.5" cy="42.5" r="0.9" fill="#5B8CFF" opacity="0.44"></circle>
+<circle cx="99.5" cy="152.4" r="0.9" fill="#5B8CFF" opacity="0.24"></circle>
+<circle cx="516.5" cy="325.3" r="0.9" fill="#5B8CFF" opacity="0.38"></circle>
+<circle cx="993.3" cy="384.4" r="0.9" fill="#5B8CFF" opacity="0.44"></circle>
+<circle cx="936.3" cy="12.3" r="0.9" fill="#5B8CFF" opacity="0.17"></circle>
+<circle cx="506.6" cy="696.2" r="0.9" fill="#5B8CFF" opacity="0.27"></circle>
+<circle cx="916.6" cy="651.4" r="0.6" fill="#5B8CFF" opacity="0.32"></circle>
+<circle cx="141.7" cy="366.8" r="0.9" fill="#5B8CFF" opacity="0.19"></circle>
+<circle cx="820.2" cy="356.1" r="0.6" fill="#5B8CFF" opacity="0.36"></circle>
+<circle cx="231.4" cy="628.4" r="0.9" fill="#5B8CFF" opacity="0.27"></circle>
+<circle cx="500" cy="350" r="300" fill="url(#halo)"></circle>
+<path d="M500.0,350.0 Q540.0,261.9 500.0,173.7" fill="none" stroke="#E6EEF7" stroke-width="1.8" opacity="0.55"></path>
+<path d="M500.0,173.7 Q423.2,165.8 358.2,123.9" fill="none" stroke="#E6EEF7" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="358.2" cy="123.9" r="5" fill="#E6EEF7" filter="url(#glow)"></circle>
+<path d="M500.0,173.7 Q518.0,127.4 500.0,81.0" fill="none" stroke="#E6EEF7" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="500.0" cy="81.0" r="5" fill="#E6EEF7" filter="url(#glow)"></circle>
+<path d="M500.0,173.7 Q576.8,165.8 641.8,123.9" fill="none" stroke="#E6EEF7" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="641.8" cy="123.9" r="5" fill="#E6EEF7" filter="url(#glow)"></circle>
+<circle cx="500.0" cy="173.7" r="15" fill="#0D1C35" stroke="#E6EEF7" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q603.8,328.5 686.2,261.9" fill="none" stroke="#FFA838" stroke-width="2.6" opacity="0.55"></path>
+<path d="M686.2,261.9 Q694.8,196.5 667.9,136.3" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="667.9" cy="136.3" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<path d="M686.2,261.9 Q706.6,209.6 754.6,180.5" fill="none" stroke="#FF5C6B" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="754.6" cy="180.5" r="7" fill="#FF5C6B" filter="url(#glow)"></circle>
+<path d="M686.2,261.9 Q738.3,278.5 789.5,259.2" fill="none" stroke="#FFA838" stroke-width="1.1" opacity="0.45"></path>
+<circle class="live" cx="789.5" cy="259.2" r="7" fill="#FFA838" filter="url(#glow)"></circle>
+<path d="M686.2,261.9 Q748.5,315.3 827.6,336.9" fill="none" stroke="#FFA838" stroke-width="1.1" opacity="0.45"></path>
+<circle class="live" cx="827.6" cy="336.9" r="7" fill="#FFA838" filter="url(#glow)"></circle>
+<circle cx="686.2" cy="261.9" r="15" fill="#0D1C35" stroke="#FFA838" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q582.4,416.7 686.2,438.1" fill="none" stroke="#5B8CFF" stroke-width="1.8" opacity="0.55"></path>
+<path d="M686.2,438.1 Q757.3,415.6 809.6,362.3" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="809.6" cy="362.3" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<path d="M686.2,438.1 Q742.8,445.0 784.1,484.5" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="784.1" cy="484.5" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<path d="M686.2,438.1 Q659.2,498.3 667.9,563.7" fill="none" stroke="#B79BFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="667.9" cy="563.7" r="7" fill="#B79BFF" filter="url(#glow)"></circle>
+<circle cx="686.2" cy="438.1" r="15" fill="#0D1C35" stroke="#5B8CFF" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q540.0,438.1 500.0,526.3" fill="none" stroke="#FFA838" stroke-width="2.6" opacity="0.55"></path>
+<path d="M500.0,526.3 Q564.9,568.2 641.8,576.1" fill="none" stroke="#B79BFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="641.8" cy="576.1" r="7" fill="#B79BFF" filter="url(#glow)"></circle>
+<path d="M500.0,526.3 Q510.3,580.0 551.7,615.6" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="551.7" cy="615.6" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<path d="M500.0,526.3 Q460.5,553.8 451.1,601.0" fill="none" stroke="#FFA838" stroke-width="1.1" opacity="0.45"></path>
+<circle class="live" cx="451.1" cy="601.0" r="7" fill="#FFA838" filter="url(#glow)"></circle>
+<path d="M500.0,526.3 Q432.0,574.3 350.0,589.2" fill="none" stroke="#FFA838" stroke-width="1.1" opacity="0.45"></path>
+<circle class="live" cx="350.0" cy="589.2" r="7" fill="#FFA838" filter="url(#glow)"></circle>
+<circle cx="500.0" cy="526.3" r="15" fill="#0D1C35" stroke="#FFA838" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q389.8,357.9 313.8,438.2" fill="none" stroke="#3BEA8C" stroke-width="1.8" opacity="0.55"></path>
+<path d="M313.8,438.2 Q340.8,498.3 332.1,563.7" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="332.1" cy="563.7" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<path d="M313.8,438.2 Q257.2,445.0 215.9,484.5" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="215.9" cy="484.5" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<path d="M313.8,438.2 Q261.5,384.9 190.4,362.3" fill="none" stroke="#E6EEF7" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="190.4" cy="362.3" r="5" fill="#E6EEF7" filter="url(#glow)"></circle>
+<circle cx="313.8" cy="438.2" r="15" fill="#0D1C35" stroke="#3BEA8C" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q396.2,328.5 313.8,261.9" fill="none" stroke="#B79BFF" stroke-width="1.8" opacity="0.55"></path>
+<path d="M313.8,261.9 Q261.5,315.1 190.4,337.7" fill="none" stroke="#B79BFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="190.4" cy="337.7" r="7" fill="#B79BFF" filter="url(#glow)"></circle>
+<path d="M313.8,261.9 Q272.6,222.4 215.9,215.5" fill="none" stroke="#B79BFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="215.9" cy="215.5" r="7" fill="#B79BFF" filter="url(#glow)"></circle>
+<path d="M313.8,261.9 Q340.8,201.7 332.1,136.3" fill="none" stroke="#E6EEF7" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="332.1" cy="136.3" r="5" fill="#E6EEF7" filter="url(#glow)"></circle>
+<circle cx="313.8" cy="261.9" r="15" fill="#0D1C35" stroke="#B79BFF" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,173.7 Q544.0,340.5 686.2,438.1" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M686.2,261.9 Q544.0,359.5 500.0,526.3" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M686.2,438.1 Q500.0,378.1 313.8,438.2" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M500.0,526.3 Q456.0,359.5 313.8,261.9" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M500.0,173.7 Q357.8,271.4 313.8,438.2" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M686.2,261.9 Q500.0,201.9 313.8,261.9" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.20s" repeatCount="indefinite" path="M500.0,350.0 Q603.8,328.5 686.2,261.9"></animateMotion></circle>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.55s" repeatCount="indefinite" path="M686.2,261.9 Q738.3,278.5 789.5,259.2"></animateMotion></circle>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.90s" repeatCount="indefinite" path="M686.2,261.9 Q748.5,315.3 827.6,336.9"></animateMotion></circle>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="3.25s" repeatCount="indefinite" path="M500.0,350.0 Q540.0,438.1 500.0,526.3"></animateMotion></circle>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="3.60s" repeatCount="indefinite" path="M500.0,526.3 Q460.5,553.8 451.1,601.0"></animateMotion></circle>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="3.95s" repeatCount="indefinite" path="M500.0,526.3 Q432.0,574.3 350.0,589.2"></animateMotion></circle>
+<circle cx="500" cy="350" r="70" fill="url(#core)"></circle>
+<circle class="live" cx="500" cy="350" r="54" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.6"></circle>
+<text x="500" y="348" text-anchor="middle" font-size="15" font-weight="700" fill="#03222A" font-family="Inter, sans-serif">Штатив</text>
+<text x="500" y="365" text-anchor="middle" font-size="10" font-weight="600" fill="#03363F" font-family="Inter, sans-serif">312 узлов</text>
+<text x="348.2" y="127.9" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">слежение за объектом</text>
+<text x="500.0" y="69.0" text-anchor="middle" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">ESP32-S3</text>
+<text x="651.8" y="127.9" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">ролик 30 сек</text>
+<text x="500.0" y="177.7" text-anchor="middle" font-size="9" font-weight="700" fill="#E6EEF7" font-family="Inter, sans-serif">7</text>
+<text x="500.0" y="150.7" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Требования</text>
+<text x="677.9" y="140.3" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">BOM.csv</text>
+<text x="764.6" y="184.5" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">Ошибка SG90</text>
+<text x="799.5" y="263.2" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">Механик-2 · DeepSeek</text>
+<text x="837.6" y="340.9" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">power.md</text>
+<text x="686.2" y="265.9" text-anchor="middle" font-size="9" font-weight="700" fill="#FFA838" font-family="Inter, sans-serif">48</text>
+<text x="686.2" y="238.9" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Железо</text>
+<text x="819.6" y="366.3" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">tracking.c</text>
+<text x="794.1" y="488.5" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">12 тестов</text>
+<text x="677.9" y="567.7" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">спор у судей</text>
+<text x="686.2" y="442.1" text-anchor="middle" font-size="9" font-weight="700" fill="#5B8CFF" font-family="Inter, sans-serif">61</text>
+<text x="686.2" y="469.1" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Прошивка</text>
+<text x="651.8" y="580.1" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">Flutter 3:1</text>
+<text x="551.7" y="633.6" text-anchor="middle" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">screens.fig</text>
+<text x="451.1" y="619.0" text-anchor="middle" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">Дизайнер · Gemini</text>
+<text x="340.0" y="593.2" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">Разработчик-2</text>
+<text x="500.0" y="530.3" text-anchor="middle" font-size="9" font-weight="700" fill="#FFA838" font-family="Inter, sans-serif">88</text>
+<text x="500.0" y="557.3" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Приложение</text>
+<text x="322.1" y="567.7" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">script.md</text>
+<text x="205.9" y="488.5" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">promo-v1.mp4</text>
+<text x="180.4" y="366.3" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">ждёт одобрения</text>
+<text x="313.8" y="442.2" text-anchor="middle" font-size="9" font-weight="700" fill="#3BEA8C" font-family="Inter, sans-serif">34</text>
+<text x="313.8" y="469.2" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Ролик</text>
+<text x="180.4" y="341.7" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">камера модулем 2:1</text>
+<text x="205.9" y="219.5" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">исправить привод</text>
+<text x="322.1" y="140.3" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">лимит $3</text>
+<text x="313.8" y="265.9" text-anchor="middle" font-size="9" font-weight="700" fill="#B79BFF" font-family="Inter, sans-serif">11</text>
+<text x="313.8" y="238.9" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Решения</text>
+</svg>
+</sc-if>
+<sc-if value="{{ isFactory }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 1000 700" role="img" aria-label="Мозг: граф знаний" style="width: 100%; height: auto; display: block">
+<defs>
+<radialGradient id="core" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#E8FEFF"></stop><stop offset="25%" stop-color="#2FE3EE"></stop><stop offset="70%" stop-color="#1B4FD8" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#0B1236" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2FE3EE" stop-opacity="0.25"></stop><stop offset="100%" stop-color="#2FE3EE" stop-opacity="0"></stop></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<circle cx="323.8" cy="105.6" r="1.2" fill="#5B8CFF" opacity="0.16"></circle>
+<circle cx="821.3" cy="65.9" r="1.2" fill="#5B8CFF" opacity="0.17"></circle>
+<circle cx="507.4" cy="26.2" r="0.9" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="240.7" cy="385.7" r="0.6" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="123.8" cy="156.3" r="1.2" fill="#5B8CFF" opacity="0.32"></circle>
+<circle cx="61.9" cy="409.9" r="0.6" fill="#5B8CFF" opacity="0.44"></circle>
+<circle cx="46.6" cy="600.9" r="0.9" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="540.7" cy="399.6" r="1.2" fill="#5B8CFF" opacity="0.39"></circle>
+<circle cx="180.7" cy="407.1" r="1.2" fill="#5B8CFF" opacity="0.21"></circle>
+<circle cx="97.4" cy="498.5" r="1.2" fill="#5B8CFF" opacity="0.17"></circle>
+<circle cx="206.0" cy="476.3" r="0.9" fill="#5B8CFF" opacity="0.38"></circle>
+<circle cx="465.6" cy="646.4" r="0.9" fill="#5B8CFF" opacity="0.24"></circle>
+<circle cx="794.4" cy="489.3" r="0.6" fill="#5B8CFF" opacity="0.17"></circle>
+<circle cx="300.2" cy="346.6" r="0.9" fill="#5B8CFF" opacity="0.37"></circle>
+<circle cx="287.9" cy="686.1" r="0.6" fill="#5B8CFF" opacity="0.30"></circle>
+<circle cx="165.0" cy="239.4" r="0.9" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="962.0" cy="54.3" r="1.2" fill="#5B8CFF" opacity="0.32"></circle>
+<circle cx="875.5" cy="219.6" r="1.2" fill="#5B8CFF" opacity="0.26"></circle>
+<circle cx="496.7" cy="557.8" r="0.6" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="944.7" cy="331.9" r="1.2" fill="#5B8CFF" opacity="0.17"></circle>
+<circle cx="731.2" cy="216.7" r="1.2" fill="#5B8CFF" opacity="0.45"></circle>
+<circle cx="821.9" cy="199.2" r="0.9" fill="#5B8CFF" opacity="0.42"></circle>
+<circle cx="347.0" cy="658.5" r="0.9" fill="#5B8CFF" opacity="0.20"></circle>
+<circle cx="117.1" cy="41.3" r="0.9" fill="#5B8CFF" opacity="0.19"></circle>
+<circle cx="247.6" cy="273.7" r="0.9" fill="#5B8CFF" opacity="0.17"></circle>
+<circle cx="449.2" cy="384.6" r="0.6" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="864.0" cy="194.9" r="0.9" fill="#5B8CFF" opacity="0.45"></circle>
+<circle cx="682.7" cy="266.3" r="0.6" fill="#5B8CFF" opacity="0.20"></circle>
+<circle cx="176.2" cy="162.4" r="0.6" fill="#5B8CFF" opacity="0.15"></circle>
+<circle cx="831.1" cy="127.6" r="0.9" fill="#5B8CFF" opacity="0.15"></circle>
+<circle cx="418.9" cy="258.5" r="1.2" fill="#5B8CFF" opacity="0.25"></circle>
+<circle cx="125.5" cy="601.4" r="1.2" fill="#5B8CFF" opacity="0.35"></circle>
+<circle cx="739.8" cy="319.7" r="1.2" fill="#5B8CFF" opacity="0.39"></circle>
+<circle cx="392.4" cy="279.3" r="0.6" fill="#5B8CFF" opacity="0.29"></circle>
+<circle cx="400.4" cy="133.4" r="0.6" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="109.9" cy="420.5" r="0.6" fill="#5B8CFF" opacity="0.15"></circle>
+<circle cx="151.3" cy="71.0" r="0.9" fill="#5B8CFF" opacity="0.33"></circle>
+<circle cx="70.3" cy="145.6" r="0.9" fill="#5B8CFF" opacity="0.19"></circle>
+<circle cx="252.3" cy="243.2" r="0.9" fill="#5B8CFF" opacity="0.29"></circle>
+<circle cx="115.4" cy="341.6" r="0.9" fill="#5B8CFF" opacity="0.29"></circle>
+<circle cx="311.9" cy="100.9" r="1.2" fill="#5B8CFF" opacity="0.25"></circle>
+<circle cx="264.8" cy="580.2" r="0.6" fill="#5B8CFF" opacity="0.30"></circle>
+<circle cx="205.2" cy="666.4" r="0.9" fill="#5B8CFF" opacity="0.19"></circle>
+<circle cx="543.2" cy="18.9" r="1.2" fill="#5B8CFF" opacity="0.24"></circle>
+<circle cx="642.9" cy="63.7" r="0.9" fill="#5B8CFF" opacity="0.31"></circle>
+<circle cx="908.3" cy="249.0" r="0.6" fill="#5B8CFF" opacity="0.31"></circle>
+<circle cx="779.1" cy="230.8" r="0.6" fill="#5B8CFF" opacity="0.33"></circle>
+<circle cx="788.4" cy="530.8" r="0.6" fill="#5B8CFF" opacity="0.39"></circle>
+<circle cx="818.3" cy="517.9" r="0.6" fill="#5B8CFF" opacity="0.21"></circle>
+<circle cx="492.8" cy="511.7" r="0.6" fill="#5B8CFF" opacity="0.39"></circle>
+<circle cx="472.2" cy="135.6" r="1.2" fill="#5B8CFF" opacity="0.44"></circle>
+<circle cx="447.2" cy="655.9" r="0.9" fill="#5B8CFF" opacity="0.44"></circle>
+<circle cx="364.6" cy="154.3" r="0.6" fill="#5B8CFF" opacity="0.29"></circle>
+<circle cx="337.7" cy="337.9" r="1.2" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="479.5" cy="457.1" r="1.2" fill="#5B8CFF" opacity="0.18"></circle>
+<circle cx="660.6" cy="636.8" r="1.2" fill="#5B8CFF" opacity="0.38"></circle>
+<circle cx="478.0" cy="125.0" r="1.2" fill="#5B8CFF" opacity="0.25"></circle>
+<circle cx="800.8" cy="680.2" r="0.9" fill="#5B8CFF" opacity="0.29"></circle>
+<circle cx="743.4" cy="59.4" r="0.6" fill="#5B8CFF" opacity="0.20"></circle>
+<circle cx="127.0" cy="105.8" r="0.9" fill="#5B8CFF" opacity="0.39"></circle>
+<circle cx="146.2" cy="578.6" r="0.9" fill="#5B8CFF" opacity="0.35"></circle>
+<circle cx="350.4" cy="384.1" r="0.6" fill="#5B8CFF" opacity="0.16"></circle>
+<circle cx="799.4" cy="508.5" r="0.6" fill="#5B8CFF" opacity="0.31"></circle>
+<circle cx="933.6" cy="303.7" r="0.6" fill="#5B8CFF" opacity="0.40"></circle>
+<circle cx="211.0" cy="176.3" r="0.9" fill="#5B8CFF" opacity="0.30"></circle>
+<circle cx="763.7" cy="228.2" r="1.2" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="131.1" cy="637.0" r="0.9" fill="#5B8CFF" opacity="0.42"></circle>
+<circle cx="662.5" cy="570.5" r="1.2" fill="#5B8CFF" opacity="0.28"></circle>
+<circle cx="917.7" cy="351.2" r="1.2" fill="#5B8CFF" opacity="0.20"></circle>
+<circle cx="510.5" cy="611.0" r="0.6" fill="#5B8CFF" opacity="0.33"></circle>
+<circle cx="500" cy="350" r="300" fill="url(#halo)"></circle>
+<path d="M500.0,350.0 Q540.0,261.9 500.0,173.7" fill="none" stroke="#E6EEF7" stroke-width="1.8" opacity="0.55"></path>
+<path d="M500.0,173.7 Q423.2,165.8 358.2,123.9" fill="none" stroke="#2FE3EE" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="358.2" cy="123.9" r="5" fill="#2FE3EE" filter="url(#glow)"></circle>
+<path d="M500.0,173.7 Q482.0,127.4 500.0,81.0" fill="none" stroke="#2FE3EE" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="500.0" cy="81.0" r="5" fill="#2FE3EE" filter="url(#glow)"></circle>
+<path d="M500.0,173.7 Q576.8,165.8 641.8,123.9" fill="none" stroke="#2FE3EE" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="641.8" cy="123.9" r="5" fill="#2FE3EE" filter="url(#glow)"></circle>
+<circle cx="500.0" cy="173.7" r="15" fill="#0D1C35" stroke="#E6EEF7" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q576.0,269.8 686.2,261.9" fill="none" stroke="#2FE3EE" stroke-width="1.8" opacity="0.55"></path>
+<path d="M686.2,261.9 Q659.2,201.7 667.9,136.3" fill="none" stroke="#2FE3EE" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="667.9" cy="136.3" r="5" fill="#2FE3EE" filter="url(#glow)"></circle>
+<path d="M686.2,261.9 Q742.8,255.0 784.1,215.5" fill="none" stroke="#5B8CFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="784.1" cy="215.5" r="5" fill="#5B8CFF" filter="url(#glow)"></circle>
+<path d="M686.2,261.9 Q738.5,315.1 809.6,337.7" fill="none" stroke="#B79BFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="809.6" cy="337.7" r="7" fill="#B79BFF" filter="url(#glow)"></circle>
+<circle cx="686.2" cy="261.9" r="15" fill="#0D1C35" stroke="#2FE3EE" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q610.2,357.9 686.2,438.1" fill="none" stroke="#FFA838" stroke-width="2.6" opacity="0.55"></path>
+<path d="M686.2,438.1 Q738.5,384.9 809.6,362.3" fill="none" stroke="#FFA838" stroke-width="1.1" opacity="0.45"></path>
+<circle class="live" cx="809.6" cy="362.3" r="7" fill="#FFA838" filter="url(#glow)"></circle>
+<path d="M686.2,438.1 Q747.5,424.1 806.4,446.1" fill="none" stroke="#B79BFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="806.4" cy="446.1" r="7" fill="#B79BFF" filter="url(#glow)"></circle>
+<path d="M686.2,438.1 Q727.8,463.3 740.7,510.2" fill="none" stroke="#FF5C6B" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="740.7" cy="510.2" r="7" fill="#FF5C6B" filter="url(#glow)"></circle>
+<path d="M686.2,438.1 Q663.9,506.0 677.6,576.1" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="677.6" cy="576.1" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<circle cx="686.2" cy="438.1" r="19" fill="#0D1C35" stroke="#FFA838" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q540.0,438.1 500.0,526.3" fill="none" stroke="#FFA838" stroke-width="2.6" opacity="0.55"></path>
+<path d="M500.0,526.3 Q576.8,534.2 641.8,576.1" fill="none" stroke="#FFA838" stroke-width="1.1" opacity="0.45"></path>
+<circle class="live" cx="641.8" cy="576.1" r="7" fill="#FFA838" filter="url(#glow)"></circle>
+<path d="M500.0,526.3 Q418.0,541.1 350.0,589.2" fill="none" stroke="#5B8CFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="350.0" cy="589.2" r="5" fill="#5B8CFF" filter="url(#glow)"></circle>
+<circle cx="500.0" cy="526.3" r="15" fill="#0D1C35" stroke="#FFA838" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q424.0,430.2 313.8,438.2" fill="none" stroke="#5B8CFF" stroke-width="1.8" opacity="0.55"></path>
+<path d="M313.8,438.2 Q340.8,498.3 332.1,563.7" fill="none" stroke="#5B8CFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="332.1" cy="563.7" r="5" fill="#5B8CFF" filter="url(#glow)"></circle>
+<path d="M313.8,438.2 Q257.2,445.0 215.9,484.5" fill="none" stroke="#5B8CFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="215.9" cy="484.5" r="5" fill="#5B8CFF" filter="url(#glow)"></circle>
+<path d="M313.8,438.2 Q261.5,384.9 190.4,362.3" fill="none" stroke="#5B8CFF" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="190.4" cy="362.3" r="5" fill="#5B8CFF" filter="url(#glow)"></circle>
+<circle cx="313.8" cy="438.2" r="15" fill="#0D1C35" stroke="#5B8CFF" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,350.0 Q424.0,269.8 313.8,261.9" fill="none" stroke="#3BEA8C" stroke-width="1.8" opacity="0.55"></path>
+<path d="M313.8,261.9 Q242.7,284.4 190.4,337.7" fill="none" stroke="#2FE3EE" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="190.4" cy="337.7" r="5" fill="#2FE3EE" filter="url(#glow)"></circle>
+<path d="M313.8,261.9 Q272.6,222.4 215.9,215.5" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="215.9" cy="215.5" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<path d="M313.8,261.9 Q340.8,201.7 332.1,136.3" fill="none" stroke="#3BEA8C" stroke-width="1.1" opacity="0.45"></path>
+<circle cx="332.1" cy="136.3" r="5" fill="#3BEA8C" filter="url(#glow)"></circle>
+<circle cx="313.8" cy="261.9" r="15" fill="#0D1C35" stroke="#3BEA8C" stroke-width="2.5" filter="url(#glow)"></circle>
+<path d="M500.0,173.7 Q544.0,340.5 686.2,438.1" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M686.2,261.9 Q544.0,359.5 500.0,526.3" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M686.2,438.1 Q500.0,378.1 313.8,438.2" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M500.0,526.3 Q456.0,359.5 313.8,261.9" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M500.0,173.7 Q357.8,271.4 313.8,438.2" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<path d="M686.2,261.9 Q500.0,201.9 313.8,261.9" fill="none" stroke="#2B4670" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"></path>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.20s" repeatCount="indefinite" path="M500.0,350.0 Q610.2,357.9 686.2,438.1"></animateMotion></circle>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.55s" repeatCount="indefinite" path="M686.2,438.1 Q738.5,384.9 809.6,362.3"></animateMotion></circle>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.90s" repeatCount="indefinite" path="M500.0,350.0 Q540.0,438.1 500.0,526.3"></animateMotion></circle>
+<circle r="4" fill="#FFA838" filter="url(#glow)"><animateMotion dur="3.25s" repeatCount="indefinite" path="M500.0,526.3 Q576.8,534.2 641.8,576.1"></animateMotion></circle>
+<circle cx="500" cy="350" r="70" fill="url(#core)"></circle>
+<circle class="live" cx="500" cy="350" r="54" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.6"></circle>
+<text x="500" y="348" text-anchor="middle" font-size="15" font-weight="700" fill="#03222A" font-family="Inter, sans-serif">AISI</text>
+<text x="500" y="365" text-anchor="middle" font-size="10" font-weight="600" fill="#03363F" font-family="Inter, sans-serif">ядро фабрики</text>
+<text x="348.2" y="127.9" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">предпочтения</text>
+<text x="500.0" y="69.0" text-anchor="middle" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">лимиты денег</text>
+<text x="651.8" y="127.9" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">подписки</text>
+<text x="500.0" y="177.7" text-anchor="middle" font-size="9" font-weight="700" fill="#E6EEF7" font-family="Inter, sans-serif">24</text>
+<text x="500.0" y="150.7" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Владелец</text>
+<text x="677.9" y="140.3" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">действующие · 41</text>
+<text x="794.1" y="219.5" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">исторические · 17</text>
+<text x="819.6" y="341.7" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">JEV не назначает модели</text>
+<text x="686.2" y="265.9" text-anchor="middle" font-size="9" font-weight="700" fill="#2FE3EE" font-family="Inter, sans-serif">58</text>
+<text x="686.2" y="238.9" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Правила</text>
+<text x="819.6" y="366.3" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">Механик работает</text>
+<text x="816.4" y="450.1" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">Flutter 3:1</text>
+<text x="750.7" y="514.2" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">Ошибка SG90</text>
+<text x="687.6" y="580.1" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">promo-v1.mp4</text>
+<text x="686.2" y="442.1" text-anchor="middle" font-size="9" font-weight="700" fill="#FFA838" font-family="Inter, sans-serif">312</text>
+<text x="686.2" y="473.1" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Проект: Штатив</text>
+<text x="651.8" y="580.1" text-anchor="start" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">расчёт тарифов</text>
+<text x="340.0" y="593.2" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">источники · 31</text>
+<text x="500.0" y="530.3" text-anchor="middle" font-size="9" font-weight="700" fill="#FFA838" font-family="Inter, sans-serif">96</text>
+<text x="500.0" y="557.3" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Проект: Видеостудия</text>
+<text x="322.1" y="567.7" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">новые бесплатные · 6</text>
+<text x="205.9" y="488.5" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">цены · сегодня</text>
+<text x="180.4" y="366.3" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">наблюдения качества</text>
+<text x="313.8" y="442.2" text-anchor="middle" font-size="9" font-weight="700" fill="#5B8CFF" font-family="Inter, sans-serif">140</text>
+<text x="313.8" y="469.2" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Каталог моделей</text>
+<text x="180.4" y="341.7" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">12 ролей</text>
+<text x="205.9" y="219.5" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">генерация картинок</text>
+<text x="322.1" y="140.3" text-anchor="end" font-size="11" fill="#C3D2E3" font-family="Inter, sans-serif">поиск, файлы, тесты</text>
+<text x="313.8" y="265.9" text-anchor="middle" font-size="9" font-weight="700" fill="#3BEA8C" font-family="Inter, sans-serif">35</text>
+<text x="313.8" y="238.9" text-anchor="middle" font-size="13" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Роли и инструменты</text>
+</svg>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #C3D2E3">
+<span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #FFA838"></span> агент работает сейчас (импульс по нити)</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #B79BFF"></span> решение</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #3BEA8C"></span> файл</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #FF5C6B"></span> ошибка</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #5B8CFF"></span> источник</span>
+<span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #E6EEF7"></span> от тебя</span>
+</div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 12px"><b>История роста графа</b><span style="color: #8FA6C0">17:44 → 18:04 · 47 изменений</span></div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Воспроизвести историю" style="width: 34px; height: 34px; border-radius: 17px; border: none; background: #2FE3EE; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#03222A"></path></svg></button>
+<div style="flex-grow: 1; height: 6px; border-radius: 3px; background: #16294A; position: relative"><div style="width: 100%; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #1B4FD8, #2FE3EE)"></div><div style="position: absolute; right: -7px; top: -5px; width: 16px; height: 16px; border-radius: 8px; background: #E6EEF7; box-shadow: 0 0 10px #2FE3EE"></div></div>
+<span style="font-size: 12px; color: #C3D2E3">сейчас</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vMemory }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; color: #C3D2E3; line-height: 1.6; max-width: 820px">В центре — ядро: общая память фабрики (ты, правила, роли, модели, инструменты). Вокруг — память каждого проекта, свой шар. Справа видно, какую выборку получает каждый работающий агент прямо сейчас.</div>
+<svg viewBox="0 0 1000 560" role="img" aria-label="Устройство памяти" style="width: 100%; height: auto; display: block">
+<defs>
+<radialGradient id="core" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#E8FEFF"></stop><stop offset="25%" stop-color="#2FE3EE"></stop><stop offset="70%" stop-color="#1B4FD8" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#0B1236" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2FE3EE" stop-opacity="0.25"></stop><stop offset="100%" stop-color="#2FE3EE" stop-opacity="0"></stop></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<circle cx="330" cy="280" r="240" fill="url(#halo)"></circle>
+<circle cx="330" cy="280" r="205" fill="none" stroke="#24406A" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+<text x="330" y="91" text-anchor="middle" font-size="11" fill="#8FA6C0" font-family="Inter, sans-serif">память проектов</text>
+<circle cx="330" cy="280" r="135" fill="none" stroke="#24406A" stroke-width="1.5" stroke-dasharray="4 6"></circle>
+<text x="330" y="161" text-anchor="middle" font-size="11" fill="#8FA6C0" font-family="Inter, sans-serif">общая память фабрики</text>
+<circle cx="226.6" cy="193.2" r="22" fill="#0D1C35" stroke="#2FE3EE" stroke-width="2" filter="url(#glow)"></circle>
+<text x="226.6" y="197.2" text-anchor="middle" font-size="9" fill="#E6EEF7" font-family="Inter, sans-serif">Владелец</text>
+<circle cx="397.5" cy="163.1" r="22" fill="#0D1C35" stroke="#2FE3EE" stroke-width="2" filter="url(#glow)"></circle>
+<text x="397.5" y="167.1" text-anchor="middle" font-size="9" fill="#E6EEF7" font-family="Inter, sans-serif">Правила</text>
+<circle cx="456.9" cy="326.2" r="22" fill="#0D1C35" stroke="#2FE3EE" stroke-width="2" filter="url(#glow)"></circle>
+<text x="456.9" y="330.2" text-anchor="middle" font-size="9" fill="#E6EEF7" font-family="Inter, sans-serif">Роли</text>
+<circle cx="306.6" cy="412.9" r="22" fill="#0D1C35" stroke="#2FE3EE" stroke-width="2" filter="url(#glow)"></circle>
+<text x="306.6" y="416.9" text-anchor="middle" font-size="9" fill="#E6EEF7" font-family="Inter, sans-serif">Модели</text>
+<circle cx="195.0" cy="280.0" r="22" fill="#0D1C35" stroke="#2FE3EE" stroke-width="2" filter="url(#glow)"></circle>
+<text x="195.0" y="284.0" text-anchor="middle" font-size="9" fill="#E6EEF7" font-family="Inter, sans-serif">Инструменты</text>
+<circle cx="294.4" cy="78.1" r="38" fill="#FFA838" opacity="0.18"></circle><circle cx="294.4" cy="78.1" r="38" fill="none" stroke="#FFA838" stroke-width="2"></circle>
+<text x="294.4" y="82.1" text-anchor="middle" font-size="10" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Штатив</text>
+<circle cx="522.6" cy="209.9" r="28" fill="#FFA838" opacity="0.18"></circle><circle cx="522.6" cy="209.9" r="28" fill="none" stroke="#FFA838" stroke-width="2"></circle>
+<text x="522.6" y="213.9" text-anchor="middle" font-size="10" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Видеостудия</text>
+<circle cx="432.5" cy="457.5" r="32" fill="#5B8CFF" opacity="0.18"></circle><circle cx="432.5" cy="457.5" r="32" fill="none" stroke="#5B8CFF" stroke-width="2"></circle>
+<text x="432.5" y="461.5" text-anchor="middle" font-size="10" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">AISI Hotel</text>
+<circle cx="152.5" cy="382.5" r="26" fill="#5B8CFF" opacity="0.18"></circle><circle cx="152.5" cy="382.5" r="26" fill="none" stroke="#5B8CFF" stroke-width="2"></circle>
+<text x="152.5" y="386.5" text-anchor="middle" font-size="10" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Фабрика</text>
+<circle cx="152.5" cy="177.5" r="20" fill="#5B8CFF" opacity="0.18"></circle><circle cx="152.5" cy="177.5" r="20" fill="none" stroke="#5B8CFF" stroke-width="2"></circle>
+<text x="152.5" y="181.5" text-anchor="middle" font-size="10" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Exo</text>
+<circle cx="330" cy="280" r="58" fill="url(#core)"></circle><text x="330" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#03222A" font-family="Inter, sans-serif">Ядро</text>
+<path d="M304.4,78.1 Q511.1,64.9 700.0,150.0" fill="none" stroke="#FFA838" stroke-width="1.6" opacity="0.6"></path>
+<circle r="3.5" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.0s" repeatCount="indefinite" path="M304.4,78.1 Q511.1,64.9 700.0,150.0"></animateMotion></circle>
+<rect x="700" y="128" width="280" height="44" rx="8" fill="#0D1C35" stroke="#FFA838" stroke-opacity="0.6"></rect>
+<text x="714" y="146" font-size="12" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Механик-2 · DeepSeek</text>
+<text x="714" y="162" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">цель шага + ошибка SG90 + BOM · 9K</text>
+<path d="M304.4,78.1 Q522.1,118.2 700.0,250.0" fill="none" stroke="#FFA838" stroke-width="1.6" opacity="0.6"></path>
+<circle r="3.5" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M304.4,78.1 Q522.1,118.2 700.0,250.0"></animateMotion></circle>
+<rect x="700" y="228" width="280" height="44" rx="8" fill="#0D1C35" stroke="#FFA838" stroke-opacity="0.6"></rect>
+<text x="714" y="246" font-size="12" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Дизайнер · Gemini</text>
+<text x="714" y="262" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">решение Flutter + 2 экрана · 14K</text>
+<path d="M304.4,78.1 Q530.5,172.9 700.0,350.0" fill="none" stroke="#FFA838" stroke-width="1.6" opacity="0.6"></path>
+<circle r="3.5" fill="#FFA838" filter="url(#glow)"><animateMotion dur="2.8s" repeatCount="indefinite" path="M304.4,78.1 Q530.5,172.9 700.0,350.0"></animateMotion></circle>
+<rect x="700" y="328" width="280" height="44" rx="8" fill="#0D1C35" stroke="#FFA838" stroke-opacity="0.6"></rect>
+<text x="714" y="346" font-size="12" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Разработчик-2 · Codex</text>
+<text x="714" y="362" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">архитектура + экраны · 21K</text>
+<path d="M304.4,78.1 Q536.4,227.6 700.0,450.0" fill="none" stroke="#2FE3EE" stroke-width="1.6" opacity="0.6"></path>
+<circle r="3.5" fill="#2FE3EE" filter="url(#glow)"><animateMotion dur="3.2s" repeatCount="indefinite" path="M304.4,78.1 Q536.4,227.6 700.0,450.0"></animateMotion></circle>
+<rect x="700" y="428" width="280" height="44" rx="8" fill="#0D1C35" stroke="#2FE3EE" stroke-opacity="0.6"></rect>
+<text x="714" y="446" font-size="12" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Новая модель на роли</text>
+<text x="714" y="462" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">сводка роли + незаконченный шаг</text>
+<text x="700" y="110" font-size="11" fill="#8FA6C0" font-family="Inter, sans-serif">Каждый агент получает только нужную выборку:</text>
+</svg>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 12px">
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><b>Первоисточники</b><div style="color: #8FA6C0; margin-top: 4px">файлы, переписка, страницы — хранятся целиком</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><b>Сводки</b><div style="color: #8FA6C0; margin-top: 4px">после каждого шага: что сделано, где лежит, что дальше</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><b>Решения и правила</b><div style="color: #8FA6C0; margin-top: 4px">с датой, источником и статусом: действует / устарело</div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vLog }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; color: #C3D2E3; line-height: 1.6; max-width: 820px">Протокол как схема: по строкам — кто работал, по горизонтали — время. Полосы — работа агентов, ромбы — решения судей, пунктир — передача результата. Пишется сам.</div>
+<div style="background: rgba(13,28,53,0.6); border: 1px solid #1B3358; border-radius: 12px; padding: 12px">
+<svg viewBox="0 0 1000 470" role="img" aria-label="Протокол проекта" style="width: 100%; height: auto; display: block">
+<defs>
+<radialGradient id="core" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#E8FEFF"></stop><stop offset="25%" stop-color="#2FE3EE"></stop><stop offset="70%" stop-color="#1B4FD8" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#0B1236" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2FE3EE" stop-opacity="0.25"></stop><stop offset="100%" stop-color="#2FE3EE" stop-opacity="0"></stop></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<line x1="120" y1="40" x2="970" y2="40" stroke="#16294A" stroke-width="1"></line>
+<text x="12" y="44" font-size="12" font-weight="600" fill="#E6EEF7" font-family="Inter, sans-serif">Владелец</text>
+<line x1="120" y1="98" x2="970" y2="98" stroke="#16294A" stroke-width="1"></line>
+<text x="12" y="102" font-size="12" font-weight="600" fill="#2FE3EE" font-family="Inter, sans-serif">Директор</text>
+<line x1="120" y1="156" x2="970" y2="156" stroke="#16294A" stroke-width="1"></line>
+<text x="12" y="160" font-size="12" font-weight="600" fill="#B79BFF" font-family="Inter, sans-serif">Судьи</text>
+<line x1="120" y1="214" x2="970" y2="214" stroke="#16294A" stroke-width="1"></line>
+<text x="12" y="218" font-size="12" font-weight="600" fill="#FFA838" font-family="Inter, sans-serif">Железо</text>
+<line x1="120" y1="272" x2="970" y2="272" stroke="#16294A" stroke-width="1"></line>
+<text x="12" y="276" font-size="12" font-weight="600" fill="#5B8CFF" font-family="Inter, sans-serif">Прошивка</text>
+<line x1="120" y1="330" x2="970" y2="330" stroke="#16294A" stroke-width="1"></line>
+<text x="12" y="334" font-size="12" font-weight="600" fill="#FFA838" font-family="Inter, sans-serif">Приложение</text>
+<line x1="120" y1="388" x2="970" y2="388" stroke="#16294A" stroke-width="1"></line>
+<text x="12" y="392" font-size="12" font-weight="600" fill="#3BEA8C" font-family="Inter, sans-serif">Ролик</text>
+<text x="120.0" y="455" text-anchor="middle" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">17:44</text>
+<text x="290.0" y="455" text-anchor="middle" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">17:48</text>
+<text x="460.0" y="455" text-anchor="middle" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">17:52</text>
+<text x="630.0" y="455" text-anchor="middle" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">17:56</text>
+<text x="800.0" y="455" text-anchor="middle" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">18:00</text>
+<text x="970.0" y="455" text-anchor="middle" font-size="10" fill="#8FA6C0" font-family="Inter, sans-serif">18:04</text>
+<rect x="332.5" y="205" width="255.0" height="18" rx="9" fill="#FFA838" opacity="0.35"></rect>
+<text x="340.5" y="218" font-size="10" fill="#E6EEF7" font-family="Inter, sans-serif">Механик-1 · Kimi</text>
+<rect x="587.5" y="205" width="127.5" height="18" rx="9" fill="#FFA838" opacity="0.35"></rect>
+<text x="595.5" y="218" font-size="10" fill="#E6EEF7" font-family="Inter, sans-serif">DeepSeek</text>
+<rect class="live" x="885.0" y="205" width="85.0" height="18" rx="9" fill="#FFA838" opacity="0.55"></rect>
+<text x="893.0" y="218" font-size="10" fill="#E6EEF7" font-family="Inter, sans-serif">Механик-2</text>
+<rect x="290.0" y="263" width="382.5" height="18" rx="9" fill="#5B8CFF" opacity="0.35"></rect>
+<text x="298.0" y="276" font-size="10" fill="#E6EEF7" font-family="Inter, sans-serif">Разработчик-1 · Codex</text>
+<rect class="live" x="715.0" y="321" width="255.0" height="18" rx="9" fill="#FFA838" opacity="0.55"></rect>
+<text x="723.0" y="334" font-size="10" fill="#E6EEF7" font-family="Inter, sans-serif">Дизайнер + 2 разработчика</text>
+<rect x="460.0" y="379" width="467.5" height="18" rx="9" fill="#3BEA8C" opacity="0.35"></rect>
+<text x="468.0" y="392" font-size="10" fill="#E6EEF7" font-family="Inter, sans-serif">Сценарист → Монтажёр</text>
+<circle cx="120.0" cy="40" r="6" fill="#E6EEF7" filter="url(#glow)"></circle>
+<text x="120.0" y="26" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">задача</text>
+<circle cx="162.5" cy="98" r="6" fill="#2FE3EE" filter="url(#glow)"></circle>
+<text x="162.5" y="84" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">ESP32?</text>
+<circle cx="183.8" cy="40" r="6" fill="#E6EEF7" filter="url(#glow)"></circle>
+<text x="183.8" y="26" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">да</text>
+<circle cx="290.0" cy="98" r="6" fill="#2FE3EE" filter="url(#glow)"></circle>
+<text x="290.0" y="84" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">рой 14</text>
+<path d="M417.5,147 L426.5,156 L417.5,165 L408.5,156 Z" fill="#B79BFF" filter="url(#glow)"></path>
+<text x="417.5" y="142" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">модулем 2:1</text>
+<circle cx="587.5" cy="214" r="6" fill="#FFA838" filter="url(#glow)"></circle>
+<text x="587.5" y="200" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">замена Kimi→DeepSeek</text>
+<path d="M715.0,147 L724.0,156 L715.0,165 L706.0,156 Z" fill="#B79BFF" filter="url(#glow)"></path>
+<text x="715.0" y="142" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">Flutter 3:1</text>
+<circle cx="800.0" cy="214" r="6" fill="#FF5C6B" filter="url(#glow)"></circle>
+<text x="800.0" y="200" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">ошибка SG90</text>
+<circle cx="885.0" cy="40" r="6" fill="#E6EEF7" filter="url(#glow)"></circle>
+<text x="885.0" y="26" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">«исправляй»</text>
+<path d="M927.5,263 L936.5,272 L927.5,281 L918.5,272 Z" fill="#B79BFF" filter="url(#glow)"></path>
+<text x="927.5" y="258" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">спор</text>
+<circle cx="927.5" cy="388" r="6" fill="#3BEA8C" filter="url(#glow)"></circle>
+<text x="927.5" y="374" text-anchor="middle" font-size="10" fill="#C3D2E3" font-family="Inter, sans-serif">promo-v1</text>
+<path d="M120.0,40.0 Q125.1,80.8 162.5,98.0" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.5" stroke-dasharray="3 3"></path>
+<path d="M290.0,98.0 Q292.5,162.9 332.5,214.0" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.5" stroke-dasharray="3 3"></path>
+<path d="M290.0,98.0 Q270.0,185.0 290.0,272.0" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.5" stroke-dasharray="3 3"></path>
+<path d="M290.0,98.0 Q357.7,253.1 460.0,388.0" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.5" stroke-dasharray="3 3"></path>
+<path d="M715.0,156.0 Q695.0,243.0 715.0,330.0" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.5" stroke-dasharray="3 3"></path>
+<path d="M800.0,214.0 Q860.5,135.8 885.0,40.0" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.5" stroke-dasharray="3 3"></path>
+<path d="M885.0,40.0 Q865.0,127.0 885.0,214.0" fill="none" stroke="#2FE3EE" stroke-width="1" opacity="0.5" stroke-dasharray="3 3"></path>
+<line class="live" x1="970.0" y1="20" x2="970.0" y2="440" stroke="#2FE3EE" stroke-width="1.5"></line><text x="966.0" y="16" text-anchor="end" font-size="10" fill="#2FE3EE" font-family="Inter, sans-serif">сейчас</text>
+</svg>
+</div>
+</div>
+</sc-if>
+</div>
+
+<aside style="flex: 1 1 320px; max-width: 380px; border-left: 1px solid #16294A; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: rgba(8,18,36,0.6)">
+<div style="background: #0D1C35; border: 1px solid rgba(47,227,238,0.45); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 0 18px rgba(47,227,238,0.1)">
+<div style="font-size: 11px; letter-spacing: 0.08em; color: #2FE3EE; font-weight: 600">НА ЧЁМ ОСТАНОВИЛИСЬ</div>
+<div style="font-size: 13px; line-height: 1.6">Плата и прошивка готовы. Привод меняется после ошибки SG90. Экраны дорисовываются. Черновик ролика ждёт твоего одобрения.</div>
+<div style="font-size: 12px; color: #8FA6C0">Дальше: сборка приложения → тесты → озвучка → приёмка</div>
+</div>
+<div style="background: #0D1C35; border: 1px solid rgba(143,102,255,0.5); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 12px">
+<div style="font-size: 11px; letter-spacing: 0.08em; color: #B79BFF; font-weight: 600">ВЫБРАННЫЙ УЗЕЛ</div>
+<div style="font-size: 15px; font-weight: 700">Решение: Flutter 3:1</div>
+<div style="display: grid; grid-template-columns: 80px minmax(0, 1fr); row-gap: 4px; color: #C3D2E3">
+<span style="color: #8FA6C0">Кто</span><span>Судьи: 4 модели + судья Claude Opus</span>
+<span style="color: #8FA6C0">Когда</span><span>01.12 · 17:58</span>
+<span style="color: #8FA6C0">Статус</span><span style="color: #3BEA8C">действует</span>
+<span style="color: #8FA6C0">Источник</span><span><a href="#">протокол · запись 7</a></span>
+<span style="color: #8FA6C0">Связи</span><span>Приложение · Дизайнер · screens.fig · Разработчик-2</span>
+</div>
+</div>
+<div style="font-size: 12px; font-weight: 600; color: #C3D2E3">Последние изменения</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px">
+<div style="display: flex; gap: 10px"><span style="color: #8FA6C0; width: 38px">18:04</span><span><b style="color: #FFA838">Механик-2</b> · DeepSeek изменил «Привод» → servo-calc.md</span></div>
+<div style="display: flex; gap: 10px"><span style="color: #8FA6C0; width: 38px">18:03</span><span><b style="color: #FFA838">Дизайнер</b> · Gemini добавил 2 экрана</span></div>
+<div style="display: flex; gap: 10px"><span style="color: #8FA6C0; width: 38px">18:03</span><span><b style="color: #3BEA8C">Монтажёр</b> · Kimi создал promo-v1.mp4</span></div>
+<div style="display: flex; gap: 10px"><span style="color: #8FA6C0; width: 38px">18:02</span><span><b>Владелец</b> · решение «исправить привод»</span></div>
+<div style="display: flex; gap: 10px"><span style="color: #8FA6C0; width: 38px">18:00</span><span><b style="color: #FF8A95">Ревьюер</b> · ошибка SG90</span></div>
+<div style="display: flex; gap: 10px"><span style="color: #8FA6C0; width: 38px">17:58</span><span><b style="color: #B79BFF">Судьи</b> · Flutter 3:1</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 12px">
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 10px"><div style="font-size: 20px; font-weight: 700">312</div><div style="color: #8FA6C0">узлов</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 10px"><div style="font-size: 20px; font-weight: 700">540</div><div style="color: #8FA6C0">связей</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 10px"><div style="font-size: 20px; font-weight: 700; color: #FFA838">6</div><div style="color: #8FA6C0">агентов пишут</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 10px"><div style="font-size: 20px; font-weight: 700; color: #3BEA8C">17:30</div><div style="color: #8FA6C0">копия + Git</div></div>
+</div>
+</aside>
+</div>
+</div>
+</template><template id="kit-template">
+
+<div style="width: 1440px; box-sizing: border-box; padding: 48px 56px 64px; font-family: Inter, system-ui, sans-serif; color: #E6EEF7; background: linear-gradient(180deg, #050B17 0%, #07122A 70%, #0B1236 100%); display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; letter-spacing: 0.12em; color: #2FE3EE; font-weight: 600">AISI LAB FACTORY · ДИЗАЙН-СИСТЕМА</div>
+<div style="font-size: 34px; font-weight: 700">Кнопки, меню и состояния</div>
+<div style="font-size: 14px; color: #8FA6C0; max-width: 760px; line-height: 1.6">Один набор элементов на всё приложение. Цвет всегда значит одно и то же: бирюзовый — главное действие, зелёный — готово / одобрить, оранжевый — идёт работа или нужен ответ, красный — ошибка, фиолетовый — совет судей.</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><div style="height: 34px; border-radius: 6px; background: #2FE3EE; box-shadow: 0 0 14px rgba(47,227,238,0.4)"></div><div style="font-size: 12px; margin-top: 8px; font-weight: 600">Главное действие</div><div style="font-size: 11px; color: #8FA6C0">#2FE3EE</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><div style="height: 34px; border-radius: 6px; background: #3BEA8C"></div><div style="font-size: 12px; margin-top: 8px; font-weight: 600">Готово · одобрить</div><div style="font-size: 11px; color: #8FA6C0">#3BEA8C</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><div style="height: 34px; border-radius: 6px; background: #FFA838"></div><div style="font-size: 12px; margin-top: 8px; font-weight: 600">Работает · ждёт ответа</div><div style="font-size: 11px; color: #8FA6C0">#FFA838</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><div style="height: 34px; border-radius: 6px; background: #FF5C6B"></div><div style="font-size: 12px; margin-top: 8px; font-weight: 600">Ошибка · опасно</div><div style="font-size: 11px; color: #8FA6C0">#FF5C6B</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><div style="height: 34px; border-radius: 6px; background: #8F66FF"></div><div style="font-size: 12px; margin-top: 8px; font-weight: 600">Совет судей</div><div style="font-size: 11px; color: #8FA6C0">#8F66FF</div></div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 10px; padding: 12px"><div style="height: 34px; border-radius: 6px; background: #0D1C35; border: 1px solid #2B4670"></div><div style="font-size: 12px; margin-top: 8px; font-weight: 600">Панели · рамки</div><div style="font-size: 11px; color: #8FA6C0">#0D1C35 · #2B4670</div></div>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 20px; font-weight: 700">1. Кнопки и их состояния</div>
+<div style="display: grid; grid-template-columns: 180px repeat(5, minmax(0, 1fr)); gap: 12px; align-items: center; font-size: 12px; color: #8FA6C0">
+<span></span><span>обычная</span><span>наведение</span><span>нажата</span><span>недоступна</span><span>выполняется</span>
+
+<span style="color: #E6EEF7; font-weight: 600">Главная<br><span style="font-weight: 400; color: #8FA6C0">Отправить, Создать</span></span>
+<button style="height: 40px; border-radius: 10px; border: none; background: #2FE3EE; color: #03222A; font-size: 14px; font-weight: 700; box-shadow: 0 0 16px rgba(47,227,238,0.35)">Отправить</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #8AF4F9; color: #03222A; font-size: 14px; font-weight: 700; box-shadow: 0 0 22px rgba(47,227,238,0.6)">Отправить</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #1FB8C2; color: #03222A; font-size: 14px; font-weight: 700">Отправить</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #1A3050; color: #5D7593; font-size: 14px; font-weight: 700">Отправить</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #2FE3EE; color: #03222A; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><span class="spin" style="width: 14px; height: 14px; border-radius: 7px; border: 2px solid #03222A; border-top-color: transparent"></span>Отправка</button>
+
+<span style="color: #E6EEF7; font-weight: 600">Одобрить<br><span style="font-weight: 400; color: #8FA6C0">Да, исправляй · Принять</span></span>
+<button style="height: 40px; border-radius: 10px; border: none; background: #3BEA8C; color: #05251A; font-size: 14px; font-weight: 600">Да, исправляй</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #6FF2AB; color: #05251A; font-size: 14px; font-weight: 600; box-shadow: 0 0 18px rgba(59,234,140,0.45)">Да, исправляй</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #27B86B; color: #05251A; font-size: 14px; font-weight: 600">Да, исправляй</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #1A3050; color: #5D7593; font-size: 14px; font-weight: 600">Да, исправляй</button>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #3BEA8C; background: rgba(59,234,140,0.1); color: #3BEA8C; font-size: 14px; font-weight: 600">✓ Принято</button>
+
+<span style="color: #E6EEF7; font-weight: 600">Второстепенная<br><span style="font-weight: 400; color: #8FA6C0">Нет · Доработать</span></span>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #2B4670; background: transparent; color: #E6EEF7; font-size: 14px">Доработать</button>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #4D6E9C; background: #10223F; color: #FFFFFF; font-size: 14px">Доработать</button>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #4D6E9C; background: #0A1730; color: #C3D2E3; font-size: 14px">Доработать</button>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #1B3358; background: transparent; color: #4A6382; font-size: 14px">Доработать</button>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #2B4670; background: transparent; color: #C3D2E3; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px"><span class="spin" style="width: 12px; height: 12px; border-radius: 6px; border: 2px solid #C3D2E3; border-top-color: transparent"></span>Отправляю</button>
+
+<span style="color: #E6EEF7; font-weight: 600">Совет судей<br><span style="font-weight: 400; color: #8FA6C0">Спросить совет</span></span>
+<button style="height: 40px; border-radius: 10px; border: none; background: #8F66FF; color: #FFFFFF; font-size: 14px; font-weight: 600">Спросить совет</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #A887FF; color: #FFFFFF; font-size: 14px; font-weight: 600; box-shadow: 0 0 18px rgba(143,102,255,0.5)">Спросить совет</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #6F4BDB; color: #FFFFFF; font-size: 14px; font-weight: 600">Спросить совет</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #1A3050; color: #5D7593; font-size: 14px; font-weight: 600">Спросить совет</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #8F66FF; color: #FFFFFF; font-size: 14px; font-weight: 600"><span class="live">Судьи думают · 3/4</span></button>
+
+<span style="color: #E6EEF7; font-weight: 600">Опасная<br><span style="font-weight: 400; color: #8FA6C0">Остановить · Удалить</span></span>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #FF5C6B; background: transparent; color: #FF8A95; font-size: 14px">Остановить задание</button>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #FF5C6B; background: rgba(255,92,107,0.12); color: #FFB3BA; font-size: 14px">Остановить задание</button>
+<button style="height: 40px; border-radius: 10px; border: none; background: #FF5C6B; color: #2A0509; font-size: 14px; font-weight: 600">Остановить задание</button>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #1B3358; background: transparent; color: #4A6382; font-size: 14px">Остановить задание</button>
+<button style="height: 40px; border-radius: 10px; border: 1px solid #FF5C6B; background: transparent; color: #FF8A95; font-size: 14px"><span class="live">Останавливаю…</span></button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin-top: 6px">
+<span style="font-size: 12px; color: #8FA6C0; width: 180px">Кнопки-иконки (44×44, с подписью при наведении)</span>
+<button aria-label="Прикрепить файл" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #2B4670; background: #0A1730"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C3D2E3" stroke-width="2" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7L14 5.5a3.5 3.5 0 0 1 5 5L10.5 19a2 2 0 0 1-3-3L15 8.5"></path></svg></button>
+<button aria-label="Голосовой ввод" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #2B4670; background: #0A1730"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C3D2E3" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+<button aria-label="Идёт запись голоса" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #FF5C6B; background: rgba(255,92,107,0.12)"><span class="live" style="display: inline-block; width: 12px; height: 12px; border-radius: 6px; background: #FF5C6B"></span></button>
+<button aria-label="Отправить" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: #2FE3EE; box-shadow: 0 0 16px rgba(47,227,238,0.35)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#03222A" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+<button aria-label="Остановить ответ" style="width: 44px; height: 44px; border-radius: 10px; border: none; background: #E6EEF7"><span style="display: inline-block; width: 12px; height: 12px; border-radius: 2px; background: #060E1C"></span></button>
+<button aria-label="Во весь экран" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #2B4670; background: #0A1730"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8AF4F9" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+<button aria-label="Ещё действия" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #2B4670; background: #0A1730; color: #C3D2E3; font-size: 18px; font-weight: 700">⋯</button>
+<button aria-label="Закрыть" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #2B4670; background: #0A1730"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C3D2E3" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">2. Переключатели</div>
+<div style="font-size: 12px; color: #8FA6C0">Кому пишу</div>
+<div style="display: flex; gap: 12px">
+<div style="display: flex; border: 1px solid #2B4670; border-radius: 8px; overflow: hidden"><button style="height: 34px; padding: 0 14px; border: none; background: #2FE3EE; color: #03222A; font-size: 13px; font-weight: 700">Директору</button><button style="height: 34px; padding: 0 14px; border: none; background: transparent; color: #C3D2E3; font-size: 13px">Совету моделей</button></div>
+</div>
+<div style="display: flex; border: 1px solid #2B4670; border-radius: 8px; overflow: hidden; align-self: flex-start"><button style="height: 34px; padding: 0 14px; border: none; background: transparent; color: #C3D2E3; font-size: 13px">Директору</button><button style="height: 34px; padding: 0 14px; border: none; background: #8F66FF; color: #FFFFFF; font-size: 13px; font-weight: 700">Совету моделей</button></div>
+<div style="font-size: 12px; color: #8FA6C0; margin-top: 6px">Модели ролей</div>
+<div style="display: flex; gap: 6px"><button style="height: 32px; padding: 0 12px; border-radius: 6px; border: 1px solid #3BEA8C; background: rgba(59,234,140,0.12); color: #3BEA8C; font-size: 12px; font-weight: 600">Авто — подбирает директор</button><button style="height: 32px; padding: 0 12px; border-radius: 6px; border: 1px solid #2B4670; background: transparent; color: #C3D2E3; font-size: 12px">Ручной</button></div>
+<div style="font-size: 12px; color: #8FA6C0; margin-top: 6px">Вкл / выкл</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+<label style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 22px; border-radius: 11px; background: #3BEA8C; position: relative; display: inline-block"><span style="position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 8px; background: #05251A"></span></span>Разрешить резервную модель</label>
+<label style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 22px; border-radius: 11px; background: #1A3050; border: 1px solid #2B4670; box-sizing: border-box; position: relative; display: inline-block"><span style="position: absolute; left: 3px; top: 2px; width: 16px; height: 16px; border-radius: 8px; background: #5D7593"></span></span>Директор сам созывает совет</label>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">3. Меню «Директор»</div>
+<button style="align-self: flex-start; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #2FE3EE; background: rgba(47,227,238,0.08); color: #8AF4F9; font-size: 13px; font-weight: 600">Директор: Claude Opus ▴</button>
+<div style="background: #0D1C35; border: 1px solid #2B4670; border-radius: 12px; padding: 8px; box-shadow: 0 16px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 11px; color: #8FA6C0; padding: 6px 8px">Кто ведёт это задание</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; background: rgba(47,227,238,0.1); border: 1px solid #2FE3EE"><span style="width: 8px; height: 8px; border-radius: 4px; background: #3BEA8C"></span><div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">Claude Opus</div><div style="font-size: 11px; color: #8FA6C0">подписка Claude · лимит ост. 62%</div></div><span style="color: #2FE3EE">✓</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #3BEA8C"></span><div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">GPT-5 Codex</div><div style="font-size: 11px; color: #8FA6C0">подписка ChatGPT · ост. 40%</div></div></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; background: #10223F"><span style="width: 8px; height: 8px; border-radius: 4px; background: #3BEA8C"></span><div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">Kimi</div><div style="font-size: 11px; color: #8FA6C0">подписка Kimi · ост. 75%</div></div></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; opacity: 0.55"><span style="width: 8px; height: 8px; border-radius: 4px; background: #FF5C6B"></span><div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">Gemini 2.5 Pro</div><div style="font-size: 11px; color: #FF8A95">недоступна: нет ключа OpenRouter</div></div></div>
+<div style="border-top: 1px solid #1B3358; margin-top: 4px; padding: 8px 10px 4px; font-size: 12px; color: #2FE3EE">+ Подключить модель…</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">4. Меню проекта «⋯»</div>
+<div style="padding: 10px; border-radius: 10px; background: #0E2140; border: 1px solid rgba(47,227,238,0.45); display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 600">Штатив с камерой</span><span style="width: 28px; height: 28px; border-radius: 6px; background: #132B52; display: flex; align-items: center; justify-content: center">⋯</span></div>
+<div style="background: #0D1C35; border: 1px solid #2B4670; border-radius: 12px; padding: 6px; box-shadow: 0 16px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column; font-size: 13px">
+<div style="padding: 9px 10px; border-radius: 6px">Новый чат в проекте</div>
+<div style="padding: 9px 10px; border-radius: 6px; background: #10223F">Открыть мозг проекта</div>
+<div style="padding: 9px 10px; border-radius: 6px">Память проекта</div>
+<div style="padding: 9px 10px; border-radius: 6px">Протокол</div>
+<div style="padding: 9px 10px; border-radius: 6px">Команда и модели</div>
+<div style="padding: 9px 10px; border-radius: 6px">Лимит денег проекта…</div>
+<div style="border-top: 1px solid #1B3358; margin: 4px 0"></div>
+<div style="padding: 9px 10px; border-radius: 6px">Переименовать</div>
+<div style="padding: 9px 10px; border-radius: 6px">Перенести в архив</div>
+<div style="padding: 9px 10px; border-radius: 6px; color: #FF8A95">Удалить…</div>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">5. Вкладки справа</div>
+<div style="display: flex; border-bottom: 1px solid #16294A; background: rgba(8,18,36,0.7); border-radius: 10px 10px 0 0; padding: 0 6px; align-items: center">
+<button style="height: 44px; padding: 0 12px; border: none; border-bottom: 2px solid transparent; background: transparent; font-size: 13px; color: #8FA6C0">Процесс</button>
+<button style="height: 44px; padding: 0 12px; border: none; border-bottom: 2px solid #2FE3EE; background: transparent; font-size: 13px; font-weight: 600; color: #8AF4F9">Команда <span style="font-size: 11px; background: #FFA838; color: #2A1600; border-radius: 8px; padding: 1px 6px; margin-left: 4px">6</span></button>
+<button style="height: 44px; padding: 0 12px; border: none; border-bottom: 2px solid transparent; background: transparent; font-size: 13px; color: #8FA6C0">Судьи <span style="font-size: 11px; background: #8F66FF; color: #FFFFFF; border-radius: 8px; padding: 1px 6px; margin-left: 4px">1</span></button>
+<button style="height: 44px; padding: 0 12px; border: none; border-bottom: 2px solid transparent; background: transparent; font-size: 13px; color: #8FA6C0">Мозг</button>
+<button style="height: 44px; padding: 0 12px; border: none; border-bottom: 2px solid transparent; background: transparent; font-size: 13px; color: #8FA6C0">Протокол</button>
+<button style="height: 44px; padding: 0 12px; border: none; border-bottom: 2px solid transparent; background: transparent; font-size: 13px; color: #8FA6C0">Память</button>
+<div style="flex-grow: 1"></div>
+<button style="height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid #2B4670; background: transparent; color: #8AF4F9; font-size: 12px">⤢ Во весь экран</button>
+</div>
+<div style="font-size: 12px; color: #8FA6C0; line-height: 1.6">Цифра на вкладке — сколько там требует внимания: оранжевая — агенты работают, фиолетовая — судьи ждут решения.</div>
+
+<div style="font-size: 20px; font-weight: 700; margin-top: 10px">6. Статусы</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px">
+<span style="display: flex; align-items: center; gap: 6px; color: #FFA838; border: 1px solid rgba(255,168,56,0.45); background: rgba(255,168,56,0.08); padding: 5px 10px; border-radius: 6px"><span class="live" style="width: 7px; height: 7px; border-radius: 4px; background: #FFA838"></span>работает</span>
+<span style="display: flex; align-items: center; gap: 6px; color: #3BEA8C; border: 1px solid rgba(59,234,140,0.45); background: rgba(59,234,140,0.08); padding: 5px 10px; border-radius: 6px">✓ готово</span>
+<span style="color: #8FA6C0; border: 1px solid #2B4670; padding: 5px 10px; border-radius: 6px">ждёт очереди</span>
+<span style="color: #2FE3EE; border: 1px solid rgba(47,227,238,0.5); background: rgba(47,227,238,0.08); padding: 5px 10px; border-radius: 6px">ждёт тебя</span>
+<span style="color: #FF8A95; border: 1px solid rgba(255,92,107,0.5); background: rgba(255,92,107,0.08); padding: 5px 10px; border-radius: 6px">ошибка</span>
+<span style="color: #B79BFF; border: 1px solid rgba(143,102,255,0.5); background: rgba(143,102,255,0.08); padding: 5px 10px; border-radius: 6px">спор · у судей</span>
+<span style="color: #FFD08A; border: 1px solid rgba(255,168,56,0.45); padding: 5px 10px; border-radius: 6px">заменён исполнитель</span>
+<span style="color: #5D7593; border: 1px dashed #2B4670; padding: 5px 10px; border-radius: 6px">нет данных</span>
+</div>
+<div style="font-size: 12px; color: #8FA6C0; line-height: 1.6">«Нет данных» — честно, если сервер ничего не прислал. Никаких «работает» по умолчанию.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">7. Выбор модели на роль</div>
+<div style="background: #0B1730; border: 1px solid #2B4670; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Модель на роль: Дизайнер</span><span style="color: #8FA6C0">✕</span></div>
+<button style="height: 40px; border-radius: 8px; border: 1px solid #2FE3EE; background: rgba(47,227,238,0.08); color: #8AF4F9; font-size: 13px; font-weight: 600">Поручить директору найти лучшую на OpenRouter</button>
+<div style="height: 38px; border: 1px solid #2B4670; background: #081327; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; font-size: 13px; color: #5D7593">поиск: design, coder, vision…</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px">
+<span style="border: 1px solid #2B4670; padding: 5px 10px; border-radius: 14px">Все</span>
+<span style="border: 1px solid #2FE3EE; color: #8AF4F9; background: rgba(47,227,238,0.1); padding: 5px 10px; border-radius: 14px; font-weight: 600">Новые сильные · бесплатные</span>
+<span style="border: 1px solid #2B4670; padding: 5px 10px; border-radius: 14px">OpenRouter</span>
+<span style="border: 1px solid #2B4670; padding: 5px 10px; border-radius: 14px">Подписки</span>
+</div>
+<div style="background: #0D1C35; border: 1px solid #2FE3EE; border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px">
+<div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">[Новая модель A] <span style="font-size: 10px; font-weight: 700; color: #3BEA8C; border: 1px solid #3BEA8C; border-radius: 4px; padding: 1px 4px">НОВАЯ · FREE</span></div><div style="font-size: 11px; color: #8FA6C0">OpenRouter · 1M · бесплатно [лимит]/день · проверено сегодня</div><div style="font-size: 11px; color: #C3D2E3">вышла [N] дней назад · отзывы: сильна в UI</div></div>
+<button style="height: 30px; padding: 0 10px; border-radius: 6px; border: none; background: #2FE3EE; color: #03222A; font-size: 12px; font-weight: 600">Поставить</button>
+</div>
+<div style="background: #0D1C35; border: 1px solid #1B3358; border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 10px">
+<div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">Gemini 2.5 Pro</div><div style="font-size: 11px; color: #8FA6C0">OpenRouter · 1M · $[цена]/1M</div></div>
+<button style="height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid #2B4670; background: transparent; color: #C3D2E3; font-size: 12px">Поставить</button>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 20px; font-weight: 700">8. Поле ввода — все состояния</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #8FA6C0">Пустое</span>
+<div style="border: 1px solid #2B4670; background: #0A1730; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px"><div style="min-height: 44px; font-size: 15px; color: #5D7593">Напишите директору — как в обычном чате…</div><div style="display: flex; gap: 8px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid #2B4670"></span><span style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid #2B4670"></span><div style="flex-grow: 1"></div><span style="width: 38px; height: 38px; border-radius: 10px; background: #1A3050"></span></div></div></div>
+
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #8FA6C0">С текстом и вложением</span>
+<div style="border: 1px solid #2FE3EE; background: #0A1730; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 0 0 3px rgba(47,227,238,0.12)"><div style="display: flex; gap: 8px"><span style="font-size: 12px; border: 1px solid #2B4670; border-radius: 8px; padding: 6px 10px">📎 фото_прототипа.jpg · 2.1 МБ ✕</span></div><div style="font-size: 15px">Вот фото собранного прототипа, проверь крепление камеры</div><div style="display: flex; gap: 8px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid #2B4670"></span><span style="width: 32px; height: 32px; border-radius: 8px; border: 1px solid #2B4670"></span><div style="flex-grow: 1"></div><span style="width: 38px; height: 38px; border-radius: 10px; background: #2FE3EE; box-shadow: 0 0 14px rgba(47,227,238,0.4)"></span></div></div></div>
+
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #8FA6C0">Директор отвечает (можно остановить)</span>
+<div style="border: 1px solid #2B4670; background: #0A1730; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px"><div style="min-height: 44px; font-size: 15px; color: #5D7593">Можно писать дальше — сообщение встанет в очередь</div><div style="display: flex; gap: 8px; align-items: center"><span class="live" style="font-size: 12px; color: #FFA838">● директор пишет ответ…</span><div style="flex-grow: 1"></div><span style="width: 38px; height: 38px; border-radius: 10px; background: #E6EEF7; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; border-radius: 2px; background: #060E1C"></span></span></div></div></div>
+
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #8FA6C0">Режим «Совету моделей»</span>
+<div style="border: 1px solid #8F66FF; background: #0F1235; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 0 0 3px rgba(143,102,255,0.15)"><div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px"><span style="border: 1px solid rgba(143,102,255,0.5); padding: 3px 8px; border-radius: 6px">Claude Opus</span><span style="border: 1px solid rgba(143,102,255,0.5); padding: 3px 8px; border-radius: 6px">GPT-5</span><span style="border: 1px solid rgba(143,102,255,0.5); padding: 3px 8px; border-radius: 6px">Gemini</span><span style="border: 1px solid rgba(143,102,255,0.5); padding: 3px 8px; border-radius: 6px">DeepSeek</span><span style="color: #B79BFF">судья: Claude Opus</span></div><div style="font-size: 15px">Какой корпус лучше напечатать: PETG или ABS?</div><div style="display: flex; align-items: center"><div style="flex-grow: 1"></div><span style="height: 38px; padding: 0 14px; border-radius: 10px; background: #8F66FF; display: flex; align-items: center; font-size: 13px; font-weight: 600">Спросить совет</span></div></div></div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">9. Карточка агента</div>
+<div style="background: #0D1C35; border: 1px solid rgba(255,168,56,0.45); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span class="live" style="width: 10px; height: 10px; border-radius: 5px; background: #FFA838"></span><div style="flex-grow: 1; font-size: 14px; font-weight: 600">Дизайнер <span style="font-weight: 400; color: #8FA6C0">· приложение</span></div><span style="height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid #2B4670; font-size: 12px; font-weight: 600; display: flex; align-items: center">Gemini 2.5 Pro ▾</span></div>
+<div style="font-size: 12px; color: #C3D2E3">Задача: экран «Настройки камеры»</div>
+<div style="display: grid; grid-template-columns: 80px minmax(0, 1fr) 80px; align-items: center; gap: 6px 8px; font-size: 11px; color: #8FA6C0">
+<span>Задача</span><div style="height: 5px; border-radius: 3px; background: #16294A"><div style="width: 70%; height: 5px; border-radius: 3px; background: #2FE3EE"></div></div><span style="color: #C3D2E3">70%</span>
+<span>Контекст</span><div style="height: 5px; border-radius: 3px; background: #16294A"><div style="width: 12%; height: 5px; border-radius: 3px; background: #5B8CFF"></div></div><span style="color: #C3D2E3">120K/1M</span>
+<span>Лимит</span><div style="height: 5px; border-radius: 3px; background: #16294A"><div style="width: 68%; height: 5px; border-radius: 3px; background: #3BEA8C"></div></div><span style="color: #C3D2E3">ост. 68%</span>
+</div>
+<div style="display: flex; gap: 6px"><span style="font-size: 12px; border: 1px solid #2B4670; border-radius: 6px; padding: 5px 10px">Что делает сейчас</span><span style="font-size: 12px; border: 1px solid #2B4670; border-radius: 6px; padding: 5px 10px">Написать агенту</span><span style="font-size: 12px; border: 1px solid #2B4670; border-radius: 6px; padding: 5px 10px">Его память</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 20px; font-weight: 700">10. Уведомления</div>
+<div style="display: flex; align-items: center; gap: 12px; background: #0D1C35; border: 1px solid rgba(255,168,56,0.5); border-radius: 10px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.4)"><span style="width: 8px; height: 30px; border-radius: 4px; background: #FFA838"></span><div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">Kimi исчерпал лимит → поставлен DeepSeek</div><div style="font-size: 12px; color: #8FA6C0">резерв был разрешён тобой · контекст передан</div></div><span style="font-size: 12px; color: #2FE3EE">Подробнее</span></div>
+<div style="display: flex; align-items: center; gap: 12px; background: #0D1C35; border: 1px solid rgba(255,92,107,0.5); border-radius: 10px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.4)"><span style="width: 8px; height: 30px; border-radius: 4px; background: #FF5C6B"></span><div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">Лимит задания израсходован на 90%</div><div style="font-size: 12px; color: #8FA6C0">осталось $0.30 · нужно ещё ≈ $0.80</div></div><span style="font-size: 12px; color: #2FE3EE">Поднять лимит</span></div>
+<div style="display: flex; align-items: center; gap: 12px; background: #0D1C35; border: 1px solid rgba(59,234,140,0.5); border-radius: 10px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.4)"><span style="width: 8px; height: 30px; border-radius: 4px; background: #3BEA8C"></span><div style="flex-grow: 1"><div style="font-size: 13px; font-weight: 600">ИИ-видеостудия: расчёт готов</div><div style="font-size: 12px; color: #8FA6C0">фоновое задание · файл в проекте</div></div><span style="font-size: 12px; color: #2FE3EE">Открыть</span></div>
+</div>
+</section>
+
+</div>
+</template><script src="brain.js" defer></script></body></html>
